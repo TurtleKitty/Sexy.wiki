@@ -1,0 +1,18 @@
+# Welcome to the Sexy wiki!
+
+Sexy is an object-oriented dialect of Lisp inspired by Scheme, Self, and Perl.  
+The name is a play on "S-expressions".
+
+## Introduction
+
+## Core Data Types
+
+null bool int rat real rune symbol text pair list vector record port socket object  
+  
+## Core Operators
+
+def quote if seq set! operator fn wall gate capture guard error ensure load macro fun lib use thunk and or not let cond qq qw with-gensyms when case while for each assert gen spec _ % # matrix : env opt rest
+
+## Core Objects and Functions
+
+\+ - * / = != > >= < <= div rem mod and? or? not nand nor xor is? isa? null? bool? num? int? real? rune? fn? symbol? vector? text? pair? list? pair list vector record object identity curry compose append apply gensym range ndx repl rand fetch send math json uuid parse cat sys
