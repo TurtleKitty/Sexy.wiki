@@ -1,0 +1,48 @@
+# object
+
+Everything is an object in Sexy.  
+A programmer can go far with just the core data types, but some may wish to create their own.  
+For that, there is the **object** function.  
+
+Simple objects are similar to records, but throw an error if a message is sent and not understood.
+
+    (def obj (object 'x 1 'y 2))
+    obj.x -> 1
+    obj.y -> 2
+    obj.z -> ERROR
+
+Objects can contain functions.
+
+    (fun foo (x) (+ x x))
+    (fun bar (x y) (* x y))
+    (def obj (object 'x 1 'y 2 'foo-thing foo 'barista bar))
+    obj.x -> 1
+    (obj.foo-thing 4) -> 8
+    (obj.barista 2 3) -> 6
+
+Thunks (functions of one argument) can be designated as auto-executing with the **auto:** keyword.
+    
+    (def val 5)
+    (fun foo () (+ 10 val))
+    (fun bar () (set! val val.inc))
+    (def obj (object 'f foo 'b bar auto: (list foo bar)))
+    obj.f -> 15
+    obj.b -> 6
+    val -> 6
+    obj.f -> 16
+
+Objects can be commanded to delegate certain messages to other objects with the **resend:** keyword.
+
+    (def ghost (object 'haunt ... 'wail ... 'terrify ...))
+    (def robot (object 'compute ... 'fire-laser ... 'terrify ...))
+    (def ghost-robot
+        (object
+            'name "Caspertron"
+            resend: `((,ghost haunt wail) (,robot compute fire-laser terrify))))
+
+An object can be given a default function to execute when it receives a message it doesn't understand using the **default:** keyword.
+
+    (def monster (object 'move ... 'look-for-trouble... ... 40 other methods))
+    (def goblin (object 'name 'Goblin 'hp 5 default: (fn (msg) (send monster msg))))
+    (def brat (object 'name 'Princess 'hp 7 default: (fn (msg) "No!!!")))
+
