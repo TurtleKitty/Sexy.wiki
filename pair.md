@@ -8,9 +8,12 @@ The empty list **()** is self-evaluating in Sexy.
     (pair 2 3) -> (pair: 2 3)
     (pair 2 (pair 3 (pair 5 ()))) -> (2 3 5)
     (list 2 3 5) -> (2 3 5)
+    (quote (2 3 5) -> (2 3 5)
+    '(2 3 5) -> (2 3 5)
     () -> ()
 
 Pairs and lists are fundamental to all Lisp dialects; the code itself is composed of them.
+
 
 ## methods
 
@@ -81,19 +84,30 @@ Pairs and lists are fundamental to all Lisp dialects; the code itself is compose
     alist.to-record -> (: x 1 y 2)
 
 **(x.fold init fn)** -> apply the function fn to successive items of the list, returning a single value
+
 **(x.reduce init fn)** -> like fold, but breadth-first
 
-each
-map
-filter
-sort
+**(x.map fn)** -> execute fn for each item of the list and return a list of results
 
-  3 (def ys (list 8 6 7 5 3 0 9))
-  5 
- 22 (sys.test 'pair-fold    (= (ys.fold 0 +) 38))
- 23 (sys.test 'pair-reduce  (= (ys.reduce 0 +) 38))
- 24 (sys.test 'pair-map     (= (ys.map (fn (x) (* 10 x))) '(80 60 70 50 30 0 90)))
- 25 (sys.test 'pair-filter  (= (ys.filter (fn (x) (> x 5))) '(8 6 7 9)))
- 26 (sys.test 'pair-sort-<  (= (ys.sort <) '(0 3 5 6 7 8 9)))
- 27 (sys.test 'pair-sort->  (= (ys.sort >) '(9 8 7 6 5 3 0)))
- 28 
+**(x.each fn)** -> execute fn for each item of the list, and return nothing.  Used for side effects.
+
+**(x.filter predicate)** -> return a list of items for whom the predicate returned true
+
+**(x.sort predicate)** -> sort the list according to the given predicate
+
+    (def nums (list 8 6 7 5 3 0 9))
+    (nums.fold 0 +) -> 38
+    (nums.reduce 0 +) -> 38
+    (nums.map (fn (x) (* 10 x))) -> (80 60 70 50 30 0 90))
+    (nums.filter (fn (x) (> x 5))) -> (8 6 7 9))
+    (nums.sort <) -> (0 3 5 6 7 8 9))
+    (nums.sort >) -> (9 8 7 6 5 3 0))
+    (xs.each (fn (x) (sys.say x)))
+    8
+    6
+    7
+    5
+    3
+    0
+    9
+    -> null 
