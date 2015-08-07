@@ -52,7 +52,7 @@ Sexy has tail call optimization; tail-recursive functions can recurse forever wi
     (factorial 20000)
         -> 18192063202303451348276417568664587660... (77300 more digits)
 
-## predicate
+## messages
 
 **(fn? x)**
 
