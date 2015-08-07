@@ -30,6 +30,15 @@ The text constructor function can take a size: option.
 
     (text $f $o $o size: 10) -> "foo       "
 
+## predicate
+
+**(text? x)**
+
+    (text? "foo") -> true
+    (text? 'foo) -> false
+    (text? "x") -> true
+    (text? $x) -> false
+    (text? "") -> true
 
 ## methods
 
