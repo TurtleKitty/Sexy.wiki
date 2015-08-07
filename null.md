@@ -10,7 +10,7 @@
     (null? ...anything else..) -> false
 
 
-## methods
+## messages
 
 **x.to-bool** -> false
 
