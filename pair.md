@@ -14,6 +14,21 @@ The empty list **()** is self-evaluating in Sexy.
 
 Pairs and lists are fundamental to all Lisp dialects; the code itself is composed of them.
 
+## predicates
+
+**(pair? x)** -> returns true if x is a pair, or a list with size > 0.
+
+**(list? x(** -> returns true if x is a proper list (a series of pairs ending in **()**) or the empty list **()**.
+
+    (def p (pair 2 3))
+    (def xs (list 3 4 5))
+
+    (pair? p) -> true
+    (list? p) -> false
+    (pair? xs) -> true
+    (list? xs) -> true
+    (pair? ()) -> false
+    (list ()) -> true
 
 ## methods
 
