@@ -1,0 +1,68 @@
+# text
+
+A **text** object is a string of runes.  
+"Hello, world!" is a text containing 13 runes.  
+
+Text literals can be created with quotes.  Standard escapes apply:
+
+    \t -> $tab
+    \n -> $lf
+    \r -> $cr
+    \\ -> $\
+
+"\\Hello,\tworld!\r\n" creates a text with one backslash, one tab, one carriage return, and one newline.
+
+Texts can also be created with the (text: ...) reader.  
+This can be particularly useful for creating things with lots of **\**, like regular expressions.
+Parentheses are allowed as long as they are properly nested.
+
+    (text: ((\w+)\s*:\s*((\w+)&(\d+)))) -> "((\\w+)\\s*:\\s*((\\w+)&(\\d+)))"
+
+A third way to construct texts is with the (template: ...) reader.
+This allows parentheses as well, and also allows the insertion of arbitrary Sexy expressions using Mustache-like syntax.
+
+    (let (x 2 y 3)
+        (template: x: {{ x }} y: {{ y }} (z: {{ (+ x y) }}) -> "x: 2 y: 3 (z: 5)"
+
+## methods
+
+**x.type** -> text
+
+**x.to-bool** -> false if the text is empty (""), true otherwise
+
+**x.to-symbol** -> interned version: "foo" -> foo
+
+**x.to-number** -> returns a number, if possible, or false, if the text is NaN.
+
+    (send "5" 'to-number) -> 5
+    (send "foo" 'to-number) -> false
+
+**x.split** -> returns a list of texts split on the given text
+
+    (send "foo.bar.baz" 'split) -> ("foo" "bar" "baz")
+
+**(x.set! <index> <value>)** -> mutates the text, sets index <index> to the new value.
+
+    (def t "1")
+    (t.set! 0 $2)
+    t -> "2"
+
+**(x.take <n>)**, **(x.drop <n>)** -> returns a new string with <n> runes taken or dropped
+
+    (def foo "sexy")
+    (foo.take 2) -> "se"
+    (foo.drop 2) -> "xy"
+
+**x.trim**, **x.ltrim**, **x.rtrim** -> Remove spaces from the left, right, or both sides of a text object.
+
+    (def fb "  foonballardy!!!  \n")
+    fb.ltrim -> "foonballardy!!!  \n"
+    fb.rtrim -> "  foonballardy!!!"
+    fb.trim -> "foonballardy!!!"
+
+**(x.lpad <rune> <n>)**, **(x.rpad <rune> <n>)** -> Return a text padded to the left or right with <rune> until it is of size <n>.
+
+    (def foo "NaN")
+    (foo.lpad $space 7) -> "    NaN"
+    (foo.rpad $0 7) -> "NaN0000"
+
