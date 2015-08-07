@@ -61,6 +61,8 @@ The text constructor function can take a size: option.
      (def s "sexy\n")
      s.to-list -> ($s $e $x $y $lf)
 
+**x.to-port** -> transforms the text to a port and returns it.  Useful for parsing.
+
 **x.split** -> returns a list of texts split on the given text
 
     (send "foo.bar.baz" 'split) -> ("foo" "bar" "baz")
