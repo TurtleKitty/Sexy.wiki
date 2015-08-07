@@ -40,7 +40,7 @@ The text constructor function can take a size: option.
     (text? $x) -> false
     (text? "") -> true
 
-## methods
+## messages
 
 **x.n**, **(x n)** -> if n is a number, return the (n-1)th rune of the text.
 
