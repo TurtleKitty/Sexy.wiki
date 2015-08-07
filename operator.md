@@ -21,7 +21,7 @@ The **macro** operator is syntactic sugar for (def name (operator (args) ...)
                 'fn
                 (pair vars (pair body rest)))))
 
-Many core operators - such as when, cond, case, for and while - are defined in terms of others.
+Many core operators - such as when, cond, case, let, for, and while - are defined in terms of more primitive ones.
 
     (macro when (pred)
         (qq
@@ -35,6 +35,6 @@ Operators, like functions...
 ...are variadic and can accept optional keyword parameters
 
 
-## methods
+## messages
 
-Operators share the same methods as [[functions|function]].
+Operators are just functions that run at compile time, so they respond to the same messages as [[functions|function]].  They can be used at runtime via the magic of **apply**, but their arguments must be quoted, and their output will be unevaluated unless piped into env.eval.
