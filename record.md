@@ -14,7 +14,7 @@ The (record: ...) literal auto-quotes everything.
 
 **(record? x)** -> returns true if x is a record
 
-## methods
+## messages
 
 **x.type** -> record
 
