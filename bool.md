@@ -12,7 +12,7 @@ A **bool** is either **true** or **false**.
     (bool? "true") -> false
     (bool? 0) -> false
 
-## methods
+## messages
 
 **x.type** -> bool
 
