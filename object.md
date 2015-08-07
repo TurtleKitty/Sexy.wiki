@@ -1,8 +1,8 @@
 # object
 
-Everything is an object in Sexy.  
-A programmer can go far with just the core data types, but some may wish to create their own.  
-For that, there is the **object** function.  
+Everything is an object in Sexy.
+
+A programmer can go far with just the core data types, but some may wish to create their own.  For that, there is the **object** function.  
 
 Simple objects are similar to records, but throw an error if a message is sent and not understood.
 
@@ -20,8 +20,9 @@ Objects can contain functions.
     (obj.foo-thing 4) -> 8
     (obj.barista 2 3) -> 6
 
-Thunks (functions of one argument) can be designated as auto-executing with the **auto:** keyword.
-    
+Thunks (functions of one argument) can be designated as auto-executing with the **auto:** keyword.  
+This is useful for informational properties and side effects.
+
     (def val 5)
     (fun foo () (+ 10 val))
     (fun bar () (set! val val.inc))
@@ -31,7 +32,7 @@ Thunks (functions of one argument) can be designated as auto-executing with the 
     val -> 6
     obj.f -> 16
 
-Objects can be commanded to delegate certain messages to other objects with the **resend:** keyword.
+Objects can be commanded to delegate certain messages to other objects with the **resend:** keyword.  Since the objects and messages to resend are explicit, and delegated messages are still bound by the "parent" object's interface, this gives us multiple "inheritance" without tears.
 
     (def ghost (object 'haunt ... 'wail ... 'terrify ...))
     (def robot (object 'compute ... 'fire-laser ... 'terrify ...))
@@ -40,9 +41,23 @@ Objects can be commanded to delegate certain messages to other objects with the 
             'name "Caspertron"
             resend: `((,ghost haunt wail) (,robot compute fire-laser terrify))))
 
-An object can be given a default function to execute when it receives a message it doesn't understand using the **default:** keyword.
+An object can be given a default function to execute when it receives a message it doesn't understand using the **default:** keyword.  This can imitate classical single inheritance.
 
-    (def monster (object 'move ... 'look-for-trouble... ... 40 other methods))
-    (def goblin (object 'name 'Goblin 'hp 5 default: (fn (msg) (send monster msg))))
-    (def brat (object 'name 'Princess 'hp 7 default: (fn (msg) "No!!!")))
+    (def monster
+        (object
+            'move ...
+            'look-for-trouble...
+            ... 40 other methods ...))
+
+    (def goblin
+        (object
+            'name 'Goblin
+            'hp 5
+            default: (fn (msg) (send monster msg))))
+
+    (def brat
+        (object
+            'name 'Princess
+            'hp 7
+            default: (fn (msg) "No!!!")))
 
