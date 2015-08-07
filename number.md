@@ -25,7 +25,7 @@ A **number** may be an **int**, a fraction, or a float.
     (nint? 1/2) -> true
     (nint? 2.3) -> true
 
-## methods
+## messages
 
 **x.type** -> number
 
@@ -49,7 +49,7 @@ A **number** may be an **int**, a fraction, or a float.
 
 **x.truncate** -> closest int closer to 0 than x
 
-## int methods
+## int messages
 
 **x.type** -> int
 
