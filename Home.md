@@ -10,7 +10,7 @@ The name is a play on "S-expressions".
 
 ## Global Operators
 
-[[def|def]] [[quote|quote]] [[if|if]] [[seq|seq]] [[set!|set!]] [[operator|operator]] [[fn|function]] [[wall|wall]] [[gate|gate]] [[capture|capture]] [[guard|guard]] [[error|error]] [[ensure|ensure]] [[load|load]] [[macro|macro]] [[fun|fun]] [[lib|lib]] [[use|use]] [[thunk|thunk]] [[and|and]] [[or|or]] [[not|not]] [[let|let]] [[cond|cond]] [[qq|qq]] [[qw|qw]] [[with-gensyms|with-gensyms]] [[when|when]] [[case|case]] [[while|while]] [[for|for]] [[each|each]] [[assert|assert]] [[gen|generic]] [[spec|generic]] [[_|_]] [[%|%]] [[#|#]] [[matrix|matrix]] [[:|:]] [[env|env]] [[opt|opt]] [[rest|rest]]
+[[def|def]] [[quote|quote]] [[if|if]] [[seq|seq]] [[set!|set!]] [[operator|operator]] [[fn|function]] [[wall|wall]] [[gate|gate]] [[capture|capture]] [[guard|guard]] [[error|error]] [[ensure|ensure]] [[load|load]] [[macro|macro]] [[fun|fun]] [[lib|lib]] [[use|use]] [[thunk|thunk]] [[and|and]] [[or|or]] [[not|not]] [[let|let]] [[cond|cond]] [[qq|qq]] [[qw|qw]] [[with-gensyms|with-gensyms]] [[when|when]] [[case|case]] [[while|while]] [[for|for]] [[each|each]] [[assert|assert]] [[gen|generic]] [[spec|generic]] [[env|env]] [[opt|opt]] [[rest|rest]] [[return|return]] [[matrix|matrix]] [[#|#]] [[_|_]] [[%|%]] [[:|:]] [[reader literals|reader]] 
 
 ## Global Objects and Functions
 
