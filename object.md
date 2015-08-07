@@ -41,7 +41,7 @@ Objects can be commanded to delegate certain messages to other objects with the 
             'name "Caspertron"
             resend: `((,ghost haunt wail) (,robot compute fire-laser terrify))))
 
-An object can be given a default function to execute when it receives a message it doesn't understand using the **default:** keyword.  This can imitate classical single inheritance.
+An object can be given a default function to execute when it receives a message it doesn't understand by using the **default:** keyword.  This can imitate classical single inheritance.
 
     (def monster
         (object
@@ -60,4 +60,32 @@ An object can be given a default function to execute when it receives a message 
             'name 'Princess
             'hp 7
             default: (fn (msg) "No!!!")))
+
+Objects have a number of default messages, if not overridden.
+
+**x.type** -> object
+
+**x.view** -> object (this method can be overridden to pretty-print user-defined objects)
+
+**x.messages** -> return a list of non-default messages the object responds to
+
+**x.to-bool** -> true unless the object responds to no messages
+
+**(x.responds? msg)** -> true if x responds to the message msg, false otherwise
+
+Objects that respond to the **apply** message can be used as the head of a code list.
+
+    (def no-way
+        (object 'x 1 'y 2)) 
+
+    (def yes-way
+        (object
+            'x 1
+            'y 2
+            'apply
+                (fn (msg)
+                    (send yes-way msg))))
+
+    (yes-way 'x) -> 1
+    (no-way 'x) -> ERROR
 
