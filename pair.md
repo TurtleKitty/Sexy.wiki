@@ -30,7 +30,7 @@ Pairs and lists are fundamental to all Lisp dialects; the code itself is compose
     (pair? ()) -> false
     (list ()) -> true
 
-## methods
+## messages
 
 **x.n**, **(x n)** -> if n is a number, return the (n-1)th value of the list.
 
