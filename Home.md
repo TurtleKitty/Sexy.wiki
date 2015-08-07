@@ -7,7 +7,7 @@ The name is a play on "S-expressions".
 
 ## Core Data Types
 
-null bool int rat real rune symbol text pair list vector record port socket object  
+[[null|null]] bool int rat real rune symbol text pair list vector record port socket object  
   
 ## Core Operators
 
