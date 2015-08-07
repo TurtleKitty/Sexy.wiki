@@ -10,6 +10,10 @@ The (record: ...) literal auto-quotes everything.
     (: foo 1 bar (+ 1 2)) -> (record: foo 1 bar 3)
     (record: foo 1 bar (+ 1 2)) -> (record: foo 1 bar (+ 1 2))
 
+## predicate
+
+**(record? x)** -> returns true if x is a record
+
 ## methods
 
 **x.type** -> record
