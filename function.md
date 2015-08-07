@@ -25,7 +25,7 @@ Functions have an implied (seq ...) for multiple bodies.
         (sys.print x)
         (+ x 23))
 
-All functions are variadic and can accept optional keyword parameters.
+All functions are variadic ([[rest|rest]]) and can accept optional keyword parameters ([[opt|opt]]).
 
     (fun snazzer (x y)
         (if opt.snazz
@@ -51,6 +51,13 @@ Sexy has tail call optimization; tail-recursive functions can recurse forever wi
 
     (factorial 20000)
         -> 18192063202303451348276417568664587660... (77300 more digits)
+
+A function can abort its computation early with the [[return|return]] keyword.
+
+    (fun foo (x)
+        (when (< x 10)
+            return 'no-worries)
+        ... some long and painful computation ...)
 
 ## messages
 
