@@ -10,19 +10,21 @@ Text literals can be created with quotes.  Standard escapes apply:
     \r -> $cr
     \\ -> $\
 
-"\\Hello,\tworld!\r\n" creates a text with one backslash, one tab, one carriage return, and one newline.
+"\\\\Hello,\tworld!\r\n" creates a text with one backslash, one tab, one carriage return, and one newline.
 
 Texts can also be created with the (text: ...) reader.  
 This can be particularly useful for creating things with lots of **\**, like regular expressions.
 Parentheses are allowed as long as they are properly nested.
 
-    (text: ((\w+)\s*:\s*((\w+)&(\d+)))) -> "((\\w+)\\s*:\\s*((\\w+)&(\\d+)))"
+    (text: ((\w+)\s*:\s*((\w+)&(\d+))))
+        -> "((\\w+)\\s*:\\s*((\\w+)&(\\d+)))"
 
 A third way to construct texts is with the (template: ...) reader.
 This allows parentheses as well, and also allows the insertion of arbitrary Sexy expressions using Mustache-like syntax.
 
     (let (x 2 y 3)
-        (template: x: {{ x }} y: {{ y }} (z: {{ (+ x y) }}) -> "x: 2 y: 3 (z: 5)"
+        (template: x: {{ x }} y: {{ y }} (z: {{ (+ x y) }})
+            -> "x: 2 y: 3 (z: 5)"
 
 ## methods
 
@@ -43,17 +45,22 @@ This allows parentheses as well, and also allows the insertion of arbitrary Sexy
     (send "5" 'to-number) -> 5
     (send "foo" 'to-number) -> false
 
+**x.to-list** -> return a list of runes in the text
+
+     (def s "sexy\n")
+     s.to-list -> ($s $e $x $y $lf)
+
 **x.split** -> returns a list of texts split on the given text
 
     (send "foo.bar.baz" 'split) -> ("foo" "bar" "baz")
 
-**(x.set! <index> <value>)** -> mutates the text, sets index <index> to the new value.
+**(x.set! index value)** -> mutates the text, sets index <index> to the new value.
 
     (def t "1")
     (t.set! 0 $2)
     t -> "2"
 
-**(x.take <n>)**, **(x.drop <n>)** -> returns a new string with <n> runes taken or dropped
+**(x.take n)**, **(x.drop n)** -> returns a new string with <n> runes taken or dropped
 
     (def foo "sexy")
     (foo.take 2) -> "se"
@@ -66,7 +73,7 @@ This allows parentheses as well, and also allows the insertion of arbitrary Sexy
     fb.rtrim -> "  foonballardy!!!"
     fb.trim -> "foonballardy!!!"
 
-**(x.lpad <rune> <n>)**, **(x.rpad <rune> <n>)** -> Return a text padded to the left or right with <rune> until it is of size <n>.
+**(x.lpad $rune n)**, **(x.rpad $rune n)** -> Return a text padded to the left or right with <rune> until it is of size <n>.
 
     (def foo "NaN")
     (foo.lpad $space 7) -> "    NaN"
@@ -74,24 +81,24 @@ This allows parentheses as well, and also allows the insertion of arbitrary Sexy
 
 **x.chomp** -> Return a text with one $lf removed from the end, if it exists.
 
-**(x.index <subtext>)** -> Return the index where the subtext begins, or false if it does not exist.
+**(x.index "subtext")** -> Return the index where the subtext begins, or false if it does not exist.
 
     (def s "foobarbaz")
     (x.index "bar") -> 3
 
-**(x.match <regex>)** -> tests whether the text matchs the regular expression.  Sending the "i" flag will make it case-insensitive.
+**(x.match "regex")** -> tests whether the text matchs the regular expression.  Sending the "i" flag will make it case-insensitive.
 
     (def s "This is one sexy language.")
     (s.match "sexy") -> true
     (s.match "SEXY") -> false
     (s.match "SEXY" flags: "i") -> true
 
-**(x.split <regex>)** -> splits a text into a list of subtexts based on the given regex.
+**(x.split "regex")** -> splits a text into a list of subtexts based on the given regex.
 
     (def s "foo_2_bar_153_baz")
     (s.split (text: _\d+_)) -> ("foo" "bar" "baz")
 
-**(x.capture <regex>)** -> return a nested list captured subtexts.
+**(x.capture "regex")** -> return a nested list captured subtexts.
 
     (def s "foo: 1, bar :99,baz:153")
     (s.capture (text: (\w+).*(\d+)))
@@ -99,7 +106,7 @@ This allows parentheses as well, and also allows the insertion of arbitrary Sexy
     (s.capture (text: ((\w+)\s*:\s*(\d+))+))
         -> (("foo: 1" "foo" "1") ("bar :99" "bar" "99") ("baz:153" "baz" "153"))
 
-**(x.replace <regex> <replacement>)** -> Return a new text with <regex> replaced.  Use the "g" flag to substitute globally.
+**(x.replace "regex" "replacement")** -> Return a new text with <regex> replaced.  Use the "g" flag to substitute globally.
 
     (def s "foo 1 foo 2 foo 3")
     (s.replace "foo" "bar")
