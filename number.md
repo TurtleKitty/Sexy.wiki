@@ -1,9 +1,33 @@
 # number
 
-A **number** is either an **int** or a **real**.  
-**int** and **real** values share some methods, but each have their own.
+A **number** may be an **int**, a fraction, or a float.  
+**int** values share some methods with other numbers, but also have their own.
+
+## predicates
+
+**(num? x)** -> returns true if x is a number
+
+**(int? x)** -> returns true if x is an integer
+
+**(nint? x)** -> returns true if x is a number, but not an integer
+
+    (num? 1) -> true
+    (num? 1/2) -> true
+    (num? 2.3) -> true
+    
+    (int? 1) -> true
+    (int? 2/1) -> true
+    (int? 2.0) -> true
+    (int? 1/2) -> false
+    (int? 2.3) -> false
+    
+    (nint? 1) -> false
+    (nint? 1/2) -> true
+    (nint? 2.3) -> true
 
 ## methods
+
+**x.type** -> number
 
 **x.zero?** -> returns true if x is 0, false otherwise.
 
@@ -17,8 +41,13 @@ A **number** is either an **int** or a **real**.
 
 **x.to-text** -> returns a textual version of the number.
 
-**x.view** -> returns x
+**x.floor** -> closest int less than x
 
+**x.ceil** -> closest int greater than x
+
+**x.round** -> round x to the nearest int
+
+**x.truncate** -> closest int closer to 0 than x
 
 ## int methods
 
@@ -32,16 +61,4 @@ A **number** is either an **int** or a **real**.
 
 **x.odd?** -> true if x is odd, false if even
 
-**x.floor, x.ceil, x.round, x.truncate** -> x
 
-## real methods
-
-**x.type** -> real
-
-**x.floor** -> closest int less than x
-
-**x.ceil** -> closest int greater than x
-
-**x.round** -> round x to the nearest int
-
-**x.truncate** -> closest int closer to 0 than x
