@@ -31,7 +31,7 @@ Thunks (functions of one argument) can be designated as auto-executing with the 
     val -> 6
     obj.f -> 16
 
-Objects can be commanded to delegate certain messages to other objects with the **resend:** keyword.  Since the objects and messages to resend are explicit, and delegated messages are still bound by the "parent" object's interface, this gives us multiple "inheritance" without tears.
+Objects can be commanded to delegate certain messages to other objects with the **resend:** keyword.  Since the objects and messages to resend are explicit and abstracted through their interfaces, this gives Sexy the power of multiple "inheritance" without tears.
 
     (def ghost (object 'haunt ... 'wail ... 'terrify ...))
     (def robot (object 'compute ... 'fire-laser ... 'terrify ...))
@@ -40,7 +40,7 @@ Objects can be commanded to delegate certain messages to other objects with the 
             'name "Caspertron"
             resend: `((,ghost haunt wail) (,robot compute fire-laser terrify))))
 
-An object can be given a default function to execute when it receives a message it doesn't understand by using the **default:** keyword.  This can imitate classical single inheritance.
+An object can be given a default function to execute when it receives a message it doesn't understand by using the **default:** keyword.  This can imitate classical single inheritance or prototype object systems.
 
     (def monster
         (object
