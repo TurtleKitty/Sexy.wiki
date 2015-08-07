@@ -35,8 +35,10 @@ All functions are variadic and can accept optional keyword parameters.
     (snazzer 1 2) -> (1 2 ())
     (snazzer 1 2 3) -> (1 2 (3))
     (snazzer 1 2 3 4 5) -> (1 2 (3 4 5))
-    (snazzer 1 2 3 4 5 snazz: true) -> (1 2 true null (3 4 5))
-    (snazzer 1 2 3 4 5 snazz: true snarf: "SNARF!") -> (1 2 true "SNARF!" (3 4 5))
+    (snazzer 1 2 3 4 5 snazz: true)
+        -> (1 2 true null (3 4 5))
+    (snazzer 1 2 3 4 5 snazz: true snarf: "SNARF!")
+        -> (1 2 true "SNARF!" (3 4 5))
 
 Sexy has tail call optimization; tail-recursive functions can recurse forever without blowing the stack.
 
