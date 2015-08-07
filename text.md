@@ -26,6 +26,11 @@ This allows parentheses as well, and also allows the insertion of arbitrary Sexy
         (template: x: {{ x }} y: {{ y }} (z: {{ (+ x y) }})
             -> "x: 2 y: 3 (z: 5)"
 
+The text constructor function can take a size: option.
+
+    (text $f $o $o size: 10) -> "foo       "
+
+
 ## methods
 
 **x.n**, **(x n)** -> if n is a number, return the (n-1)th rune of the text.
