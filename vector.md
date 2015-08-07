@@ -1,12 +1,18 @@
 # vector
 
-A **vector** is a contiguous array of values.  A matrix is a vector composed of vectors.
+A **vector** is a contiguous array of values.  
+A matrix is a vector composed of vectors.
 
     (vector 1 2 3) -> (vector: 1 2 3)
     (# 1 2 3) -> (vector: 1 2 3)
     (# (1 2) (3 4))
         -> (matrix (1 2) (3 4))
         -> (vector: (vector: 1 2) (vector: 3 4))
+
+The vector constructor function can take a size: option.
+
+    (vector 1 2 3 size: 10)
+        -> (vector: 1 2 3 null null null null null null null)
 
 ## methods
 
@@ -17,85 +23,54 @@ A **vector** is a contiguous array of values.  A matrix is a vector composed of 
     (v 0) -> 1
     v.2 -> 3
 
-**x.type** -> pair ( empty if x is () )
+**x.type** -> vector
 
-**x.empty?** -> true if x is (), false otherwise
+**x.empty?** -> true if x is size 0, false otherwise
 
-**x.to-bool** -> false if x is (), true otherwise
+**x.to-bool** -> false if x is size 0, true otherwise
 
-**x.head**, **x.key** -> first item in pair
+**x.size** -> number of cells in the vector
 
-**x.tail**, **x.val** -> second item in pair
+**x.clone** -> copy the vector
 
-    (def p (pair 2 3))
-    (def xs (list 1 2 3))
-    p.head -> 2
-    p.key -> 2
-    p.tail -> 3
-    p.val -> 3
-    xs.head -> 1
-    xs.tail -> (2 3)
+**x.pairs** -> return a list of pairs with each index and value of the vector
 
-**x.size** -> number of items in the list
-
-**x.clone** -> copy the list
-
-**x.reverse** -> reverse the list
-
-**(x.cons item)** -> return a new list with item added to the front.  Same as (pair item x).
-
-**(x.has? item)** -> true if item is a member of the list, false otherwise
-
-**(x.append xs)** -> combine two lists
-
-**(x.take n)**, **(x.drop n)** -> return a new list with elements dropped
-
-    (def xs (list 1 2 3))
-    (xs.take 2) -> (1 2)
-    (xs.drop 2) -> (3)
+**(x.has? item)** -> true if item is a member of the vector, false otherwise
 
 **(x.apply args)** -> this allows lists to be used at the head of a code list.
 
-    (def xs (list 1 2 3))
-    (xs 'size) -> (send xs 'size) -> 3
+    (def v (# 1 2 3))
+    (v 'size) -> (send v 'size) -> 3
 
+**x.to-list** -> return a list of the vector's items
 
-**x.to-list** -> x
+**x.to-vector** -> x
 
-**x.to-vector** -> return a vector with identical elements
+**x.to-text** -> return a text.  Works only on vectors composed solely of runes.
 
-    (send (list 1 2 3) 'to-vector) -> (vector: 1 2 3))
-
-**x.to-text** -> return a text.  Works only on lists composed solely of runes.
-
-    (def my-runes (list $h $e $l $l $o))
+    (def my-runes (vector $h $e $l $l $o))
     my-runes.to-text => "hello"
 
-**x.to-record** -> return a record.  Works only on lists composed solely of pairs (association lists).
-
-    (def alist (list (% x 1) (% y 2)))
-    alist.to-record -> (: x 1 y 2)
-
-**(x.fold init fn)** -> apply the function fn to successive items of the list, returning a single value
+**(x.fold init fn)** -> apply the function fn to successive items of the vector, returning a single value
 
 **(x.reduce init fn)** -> like fold, but breadth-first
 
-**(x.map fn)** -> execute fn for each item of the list and return a list of results
+**(x.map fn)** -> execute fn for each item of the vector and return a vector of results
 
-**(x.each fn)** -> execute fn for each item of the list, and return nothing.  Used for side effects.
+**(x.each fn)** -> execute fn for each item of the vector, and return nothing.  Used for side effects.
 
-**(x.filter predicate)** -> return a list of items for whom the predicate returned true
+**(x.filter predicate)** -> return a vector of items for whom the predicate returned true
 
-**(x.sort predicate)** -> sort the list according to the given predicate
+**(x.sort predicate)** -> sort the vector according to the given predicate
 
-    (def nums (list 8 6 7 5 3 0 9))
+    (def nums (vector 8 6 7 5 3 0 9))
     (nums.fold 0 +) -> 38
     (nums.reduce 0 +) -> 38
-    (nums.map (fn (x) (* 10 x))) -> (80 60 70 50 30 0 90))
-    (nums.filter (fn (x) (> x 5))) -> (8 6 7 9))
-    (nums.sort <) -> (0 3 5 6 7 8 9))
-    (nums.sort >) -> (9 8 7 6 5 3 0))
-    (xs.each (fn (x) (sys.say x)))
+    (nums.map (fn (x) (* 10 x))) -> (vector: 80 60 70 50 30 0 90))
+    (nums.filter (fn (x) (> x 5))) -> (vector: 8 6 7 9))
+    (nums.sort <) -> (vector: 0 3 5 6 7 8 9))
+    (nums.sort >) -> (vector: 9 8 7 6 5 3 0))
+    (nums.each (fn (x) (sys.say x)))
     8
     6
     7
