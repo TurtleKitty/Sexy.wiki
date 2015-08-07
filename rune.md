@@ -1,0 +1,31 @@
+# rune
+
+A **rune** is a single Unicode character like **A**, **x**, **λ**, **א**, or **象**.  
+Rune literals are preceded by a **$**, so the above would appear as **$A**, **$x**, **$λ**, **$א**, and **$象**.  
+There are special rune literals for whitespace: **$space**, **$tab**, **$lf**, and **$cr**.
+
+## methods
+
+**x.type** -> rune
+
+**x.view** -> x
+
+**x.alpha?** -> true if x is alphabetic, false otherwise
+
+**x.digit?** -> true if x is numeric, false otherwise
+
+**x.whitespace?** -> true if x is whitespace, false otherwise
+
+**x.uc?** -> true if x is uppercase
+
+**x.lc?** -> true if x is lowercase
+
+**x.to-bool** -> true
+
+**x.to-number** -> returns the rune's code point
+
+**x.to-text** -> returns a text with the single character: $a -> "a", $lf -> "\n"
+
+**x.uc** -> return uppercase version of rune: $a -> $A
+
+**x.lc** -> return lowercase version of rune: $A -> $a
