@@ -20,9 +20,9 @@ Pairs and lists are fundamental to all Lisp dialects; the code itself is compose
 **x.n**, **(x n)** -> if n is a number, return the (n-1)th value of the list.
 
     (def xs (list 1 2 3))
-    x.0 -> 1
-    (x 0) -> 1
-    x.2 -> 3
+    xs.0 -> 1
+    (xs 0) -> 1
+    xs.2 -> 3
 
 **x.type** -> pair ( empty if x is () )
 
@@ -81,7 +81,7 @@ Pairs and lists are fundamental to all Lisp dialects; the code itself is compose
 **x.to-record** -> return a record.  Works only on lists composed solely of pairs (association lists).
 
     (def alist (list (% x 1) (% y 2)))
-    alist.to-record -> (: x 1 y 2)
+    alist.to-record -> (record: x 1 y 2)
 
 **(x.fold init fn)** -> apply the function fn to successive items of the list, returning a single value
 
