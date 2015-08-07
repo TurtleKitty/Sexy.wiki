@@ -2,6 +2,16 @@
 
 A **bool** is either **true** or **false**.
 
+## predicate
+
+**(bool? x)**
+
+    (bool? true) -> true
+    (bool? false) -> true
+    (bool? null) -> false
+    (bool? "true") -> false
+    (bool? 0) -> false
+
 ## methods
 
 **x.type** -> bool
