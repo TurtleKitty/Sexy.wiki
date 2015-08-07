@@ -5,7 +5,11 @@ It can be a connection to a file, a pipe, a socket, or even a text.
 Ports can be for input or output.  
 Some methods work on both port types; others make sense only for one or the other.
 
-## methods
+## predicate
+
+**(port? x)**
+
+## messages
 
 **x.type** -> port
 
@@ -19,7 +23,7 @@ Some methods work on both port types; others make sense only for one or the othe
 
 **x.close** -> closes the port
 
-## input port methods
+## input port messages
 
 **x.ready?** -> returns true if there are runes waiting to be read
 
@@ -119,7 +123,7 @@ Some methods work on both port types; others make sense only for one or the othe
         (p.read-token-if tokener)) -> "foonballa"
 
 
-## output port methods
+## output port messages
 
 **(x.write object)** -> Calls the **view** method of the object and prints the result in a way that can be read back in by the input port method **read**.
 
