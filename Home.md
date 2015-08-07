@@ -6,7 +6,7 @@ The name is a play on "S-expressions".
 
 ## Core Data Types
 
-[[null|null]] [[bool|bool]] [[int|number]] [[real|number]] [[rune|rune]] [[symbol|symbol]] [[text|text]] [[pair|pair]] [[vector|vector]] [[record|record]] [[fn|function]] [[operator|operator]] [[env|environment]] [[port|port]] [[socket|socket]] [[object|object]]
+[[null|null]] [[bool|bool]] [[int|number]] [[number|number]] [[rune|rune]] [[symbol|symbol]] [[text|text]] [[pair|pair]] [[vector|vector]] [[record|record]] [[fn|function]] [[operator|operator]] [[env|environment]] [[port|port]] [[socket|socket]] [[object|object]]
 
 ## Core Operators
 
