@@ -20,8 +20,7 @@ Objects can contain functions.
     (obj.foo-thing 4) -> 8
     (obj.barista 2 3) -> 6
 
-Thunks (functions of one argument) can be designated as auto-executing with the **auto:** keyword.  
-This is useful for informational properties and side effects.
+Thunks (functions of one argument) can be designated as auto-executing with the **auto:** keyword. This is useful for informational properties and side effects.
 
     (def val 5)
     (fun foo () (+ 10 val))
