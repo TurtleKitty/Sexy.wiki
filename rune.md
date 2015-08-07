@@ -1,6 +1,7 @@
 # rune
 
 A **rune** is a single Unicode character like **A**, **x**, **λ**, **א**, or **象**.  
+This name was stolen from Go.  
 Rune literals are preceded by a **$**, so the above would appear as **$A**, **$x**, **$λ**, **$א**, and **$象**.  
 There are special rune literals for whitespace: **$space**, **$tab**, **$lf**, and **$cr**.
 
