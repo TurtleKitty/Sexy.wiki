@@ -7,8 +7,8 @@ The name is a play on "S-expressions".
 
 ## Core Data Types
 
-[[null|null]] [[bool|bool]] [[int|number]] [[real|number]] [[rune|rune]] [[symbol|symbol]] [[text|text]] [[pair|pair]] [[vector|vector]] [[record|record]] [[port|port]] [[socket|socket]] [[object|object]]  
-  
+[[null|null]] [[bool|bool]] [[int|number]] [[real|number]] [[rune|rune]] [[symbol|symbol]] [[text|text]] [[pair|pair]] [[vector|vector]] [[record|record]] [[fn|function]] [[operator|operator]] [[port|port]] [[socket|socket]] [[object|object]]
+
 ## Core Operators
 
 def quote if seq set! operator fn wall gate capture guard error ensure load macro fun lib use thunk and or not let cond qq qw with-gensyms when case while for each assert gen spec _ % # matrix : env opt rest
