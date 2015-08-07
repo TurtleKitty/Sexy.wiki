@@ -32,7 +32,6 @@ This allows parentheses as well, and also allows the insertion of arbitrary Sexy
 
     (def xs "foo")
     x.0 -> $f
-    (x 0) -> $f
     x.2 -> $o
 
 **x.type** -> text
