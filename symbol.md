@@ -11,6 +11,16 @@ When quoted, they name themselves.
     (sys.print (quote foo)) -> foo
     (sys.print 'foo) -> foo
 
+## predicate
+
+**(symbol? x)**
+
+    (symbol? 'foo) -> true
+    (symbol? "foo") -> false
+    (symbol? 'x) -> true
+    (symbol? $x) -> false
+    (symbol? 1) -> false
+
 ## methods
 
 **x.type** -> symbol
