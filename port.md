@@ -21,22 +21,103 @@ Some methods work on both port types; others make sense only for one or the othe
 
 ## input port methods
 
-ready?
-read
-read-rune
-peek-rune
-read-line
-assert-rune
-skip
-skip-while
-skip-until
-read-token
-read-token-while
-read-token-until
-read-token-if
-to-list
-to-text
-to-sexy
+**x.ready?** -> returns true if there are runes waiting to be read
+
+**x.read** -> reads a Sexy object
+
+    (def sexprs "(foo (bar baz)) (quux 2 3)")
+    sexprs.to-port.read
+         -> (foo (bar baz))
+
+**x.read-rune** -> reads a single rune
+
+**x.peek-rune** -> looks at the next rune on the stream without removing it
+
+    (def fb "foonballardy!!!")
+    (let (p fb.to-port)
+        p.peek-rune -> $f
+        p.read-rune -> $f
+        p.peek-rune -> $o
+        p.peek-rune -> $o
+
+**(x.assert-rune "runes")** -> reads a rune from the stream and throws an error if the rune is not found in the given text
+
+    (def fb "foonballardy!!!")
+    (let (p fb.to-port)
+        (p.assert-rune "fo") -> $f
+        (p.assert-rune "fo") -> $o
+        (p.assert-rune "fo") -> $o
+        (p.assert-rune "fo") -> ERROR
+
+
+**x.read-line** -> reads runes up to the next newline and returns a text
+
+    (def lines "uno\ndos\ntres")
+    (let (p lines.to-port)
+        p.read-line)
+            -> "uno"
+
+**x.to-list** -> reads all lines until EOF and returns a list of texts
+
+    (def lines "uno\ndos\ntres")
+    (let (p lines.to-port)
+        p.to-list)
+            -> ("uno" "dos" "tres")
+
+**x.to-text** -> reads all runes until EOF and returns a single text
+
+**x.to-sexy** -> reads all Sexy objects and returns a list of them
+
+    (def sexprs "(foo (bar baz)) (quux 2 3)")
+    sexprs.to-port.to-sexy
+        -> ((foo (bar baz)) (quux 2 3))
+
+**(x.skip n)** -> discards n runes from the stream
+
+    (def fb "foonballardy!!!")
+    (let (p fb.to-port)
+        (p.skip 4)
+        p.peek-rune) -> $b
+
+**(x.skip-while "runes")** -> discards runes as long as the rune is found in the given text
+
+    (def fb "foonballardy!!!")
+    (let (p fb.to-port)
+        (p.skip-while "fo")
+        p.peek-rune) -> $n
+
+**(x.skip-until "runes")** -> discards runes until it finds one from the given text
+
+    (def fb "foonballardy!!!")
+    (let (p fb.to-port)
+        (p.skip-until "b")
+        p.peek-rune) -> $b
+
+**(x.read-token n)** -> reads n runes and returns a text
+
+    (def fb "foonballardy!!!")
+    (let (p fb.to-port)
+        (p.read-token 6)) -> "foonba"
+
+**(x.read-token-while "runes")** -> reads runes as like as they are found in the given text and returns a text of the read runes
+
+    (def fb "foonballardy!!!")
+    (let (p fb.to-port)
+        (p.read-token-while "fon")) -> "foon"
+
+**(x.read-token-until "runes")** -> reads runes until one is found from the given text and returns a text of the read runes
+
+    (def fb "foonballardy!!!")
+    (let (p fb.to-port)
+        (p.read-token-until "!")) -> "foonballardy"
+
+**(x.read-token-if fn)** -> accepts a function of one parameter.  Reads runes as long as the predicate returns true for the rune.  Returns a text.
+
+    (def fb "foonballardy!!!")
+    (let (p fb.to-port)
+        (def tokener (_ (and _.alpha? (!= _ $r))))
+        (p.read-token-if tokener)) -> "foonballa"
+
 
 ## output port methods
 
