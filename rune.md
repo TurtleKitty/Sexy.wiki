@@ -5,6 +5,16 @@ This name was stolen from Go.
 Rune literals are preceded by a **$**, so the above would appear as **$A**, **$x**, **$λ**, **$א**, and **$象**.  
 There are special rune literals for whitespace: **$space**, **$tab**, **$lf**, and **$cr**.
 
+## predicate
+
+**(rune? x)** -> true if x is a rune
+
+    (rune? $x) -> true
+    (rune? "x") -> false
+    (rune? $lf) -> true
+    (rune? $7) -> true
+    (rune? 7) -> false
+
 ## methods
 
 **x.type** -> rune
