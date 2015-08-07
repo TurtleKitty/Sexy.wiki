@@ -15,13 +15,16 @@ When quoted, they name themselves.
 
 **(symbol? x)**
 
+    (def foo 7)
+    (symbol? foo) -> false (the unquoted symbol foo is evaluated, returning 7)
+    (symbol? (quote foo)) -> true
     (symbol? 'foo) -> true
     (symbol? "foo") -> false
     (symbol? 'x) -> true
     (symbol? $x) -> false
     (symbol? 1) -> false
 
-## methods
+## messages
 
 **x.type** -> symbol
 
