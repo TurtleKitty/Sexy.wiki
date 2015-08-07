@@ -5,7 +5,7 @@ It is bidirectional, so supports the methods of both input and output ports.
 
 Sockets come from two places: sys.tcp.connect, or the accept method of a tcp-listener created by sys.tcp.listen.
 
-## listener methods
+## listener messages
 
 **x.type** -> 'tcp-listener
 
@@ -20,7 +20,7 @@ Sockets come from two places: sys.tcp.connect, or the accept method of a tcp-lis
 **x.close** -> shut down the TCP listener
 
 
-## socket methods
+## socket messages
 
 **x.read**, **x.read-rune**, **x.peek-rune**, **x.assert-rune**, **x.read-line**, **x.ready?**, **x.skip**, **x.skip-while**, **x.skip-until**, **x.read-token**, **x.read-token-while**, **x.read-token-until**, **x.read-token-if** -> see [[port|port]]
 
