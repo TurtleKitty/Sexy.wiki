@@ -21,9 +21,11 @@ There are special rune literals for whitespace: **$space**, **$tab**, **$lf**, a
 
 **x.lc?** -> true if x is lowercase
 
+**x.code** -> returns the Unicode code point of the rune, in decimal.
+
 **x.to-bool** -> true
 
-**x.to-number** -> returns the rune's code point
+**x.to-number** -> returns the rune as an integer.  Works only for digital runes.
 
 **x.to-text** -> returns a text with the single character: $a -> "a", $lf -> "\n"
 
