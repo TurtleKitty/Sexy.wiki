@@ -6,7 +6,7 @@ Functions and operators close over the variables in their lexical parent environ
 
 The current environment can be accessed with the operator **env**.
 
-## methods
+## messages
 
 **(x.get name)**, **(x.has? name)**, **(x.del! name)**, **x.to-bool**, **x.pairs** -> see [[record|record]].
 
