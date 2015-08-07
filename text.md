@@ -28,9 +28,15 @@ This allows parentheses as well, and also allows the insertion of arbitrary Sexy
 
 **x.type** -> text
 
+**x.clone** -> return a fresh copy of the text
+
+**x.size** -> return the number of runes in the text
+
 **x.to-bool** -> false if the text is empty (""), true otherwise
 
 **x.to-symbol** -> interned version: "foo" -> foo
+
+**x.to-keyword** -> "foo" -> foo:
 
 **x.to-number** -> returns a number, if possible, or false, if the text is NaN.
 
@@ -66,3 +72,37 @@ This allows parentheses as well, and also allows the insertion of arbitrary Sexy
     (foo.lpad $space 7) -> "    NaN"
     (foo.rpad $0 7) -> "NaN0000"
 
+**x.chomp** -> Return a text with one $lf removed from the end, if it exists.
+
+**(x.index <subtext>)** -> Return the index where the subtext begins, or false if it does not exist.
+
+    (def s "foobarbaz")
+    (x.index "bar") -> 3
+
+**(x.match <regex>)** -> tests whether the text matchs the regular expression.  Sending the "i" flag will make it case-insensitive.
+
+    (def s "This is one sexy language.")
+    (s.match "sexy") -> true
+    (s.match "SEXY") -> false
+    (s.match "SEXY" flags: "i") -> true
+
+**(x.split <regex>)** -> splits a text into a list of subtexts based on the given regex.
+
+    (def s "foo_2_bar_153_baz")
+    (s.split (text: _\d+_)) -> ("foo" "bar" "baz")
+
+**(x.capture <regex>)** -> return a nested list captured subtexts.
+
+    (def s "foo: 1, bar :99,baz:153")
+    (s.capture (text: (\w+).*(\d+)))
+        -> (("foo" "3"))
+    (s.capture (text: ((\w+)\s*:\s*(\d+))+))
+        -> (("foo: 1" "foo" "1") ("bar :99" "bar" "99") ("baz:153" "baz" "153"))
+
+**(x.replace <regex> <replacement>)** -> Return a new text with <regex> replaced.  Use the "g" flag to substitute globally.
+
+    (def s "foo 1 foo 2 foo 3")
+    (s.replace "foo" "bar")
+        -> "bar 1 foo 2 foo 3"
+    (s.replace "foo" "bar" flags: "g")
+        -> "bar 1 bar 2 bar 3"
