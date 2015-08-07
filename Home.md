@@ -1,9 +1,8 @@
-# Welcome to the Sexy wiki!
+# Sexy
+**((real 'programs) have.curves)**
 
 Sexy is an object-oriented dialect of Lisp inspired by Scheme, Self, and Perl.  
 The name is a play on "S-expressions".
-
-## Introduction
 
 ## Core Data Types
 
