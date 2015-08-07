@@ -14,4 +14,4 @@ def quote if seq set! operator fn wall gate capture guard error ensure load macr
 
 ## Core Objects and Functions
 
-\+ - * / = != > >= < <= div rem mod and? or? not nand nor xor is? isa? null? bool? num? int? real? rune? fn? symbol? vector? text? pair? list? pair list vector record object identity curry compose append apply gensym range ndx repl rand fetch send math json uuid parse cat sys
+\+ - * / = != > >= < <= div rem mod and? or? not nand nor xor is? isa? null? bool? num? int? real? rune? fn? symbol? vector? text? pair? list? [[pair|pair]] [[list|pair]] [[vector|vector]] [[record|record]] object identity curry compose append apply gensym range ndx repl rand fetch send math json uuid parse cat sys
