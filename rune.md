@@ -15,7 +15,7 @@ There are special rune literals for whitespace: **$space**, **$tab**, **$lf**, a
     (rune? $7) -> true
     (rune? 7) -> false
 
-## methods
+## messages
 
 **x.type** -> rune
 
