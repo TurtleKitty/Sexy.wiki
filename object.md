@@ -31,7 +31,7 @@ Thunks (functions of one argument) can be designated as auto-executing with the 
     val -> 6
     obj.f -> 16
 
-Objects can be commanded to delegate certain messages to other objects with the **resend:** keyword.  Since the objects and messages to resend are explicit and abstracted through their interfaces, this gives Sexy the power of multiple "inheritance" without tears.
+Objects can be commanded to delegate certain messages to other objects with the **resend:** keyword.  Since the objects and messages to resend are explicit, and delegators have access only to the delegatees' interfaces, this gives Sexy the power of multiple "inheritance" without tears.
 
     (def ghost (object 'haunt ... 'wail ... 'terrify ...))
     (def robot (object 'compute ... 'fire-laser ... 'terrify ...))
