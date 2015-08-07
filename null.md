@@ -2,6 +2,14 @@
 
 **null** is the absence of value.
 
+## predicate
+
+**(null? x)**
+
+    (null? null) -> true
+    (null? ...anything else..) -> false
+
+
 ## methods
 
 **x.to-bool** -> false
