@@ -28,6 +28,13 @@ This allows parentheses as well, and also allows the insertion of arbitrary Sexy
 
 ## methods
 
+**x.n**, **(x n)** -> if n is a number, return the (n-1)th rune of the text.
+
+    (def xs "foo")
+    x.0 -> $f
+    (x 0) -> $f
+    x.2 -> $o
+
 **x.type** -> text
 
 **x.clone** -> return a fresh copy of the text
