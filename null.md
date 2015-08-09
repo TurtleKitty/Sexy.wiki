@@ -6,9 +6,10 @@
 
 **(null? x)**
 
-    (null? null) -> true
-    (null? ...anything else..) -> false
-
+````scheme
+(null? null) -> true
+(null? ...anything else..) -> false
+````
 
 ## messages
 
