@@ -9,11 +9,13 @@ There are special rune literals for whitespace: **$space**, **$tab**, **$lf**, a
 
 **(rune? x)** -> true if x is a rune
 
-    (rune? $x) -> true
-    (rune? "x") -> false
-    (rune? $lf) -> true
-    (rune? $7) -> true
-    (rune? 7) -> false
+```scheme
+(rune? $x) -> true
+(rune? "x") -> false
+(rune? $lf) -> true
+(rune? $7) -> true
+(rune? 7) -> false
+```
 
 ## messages
 
