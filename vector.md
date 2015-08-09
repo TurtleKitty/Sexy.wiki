@@ -16,7 +16,7 @@ The vector constructor function can take a size: option.
     (vector 1 2 3 size: 10)
         -> (vector: 1 2 3 null null null null null null null)
 
-## methods
+## messages
 
 **x.n**, **(x n)** -> if n is a number, return the (n-1)th value of the vector.
 
