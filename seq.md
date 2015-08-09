@@ -11,7 +11,7 @@ This is used to execute a set of expressions in order, returning the last one.  
         (sys.print x)
         (set! x x.inc)
         x)
-    x))
+    x)
 1
 -> x
 
