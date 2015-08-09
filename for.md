@@ -40,4 +40,4 @@ The syntax is (for init-list predicate-expr update-expr body-expr body-expr ...)
 
     -> 105
 
-Note: used within a **for** loop, [[return|return]] will return from the loop, rather than the enclosing function.  This is because **for** is implemented using [[let|let]], which is itself implemented using [[fn|function]].  To get the desired behavior, try (return (for ... (last ...) ...)).
+Note: used within a **for** loop, [[return|function]] will return from the loop, rather than the enclosing function.  This is because **for** is implemented using [[let|let]], which is implemented using [[fn|function]].  To get the desired behavior, try (return (for ... (last ...) ...)).
