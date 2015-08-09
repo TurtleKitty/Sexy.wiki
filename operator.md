@@ -8,26 +8,30 @@ New operators are created by the operator **operator**.
 
 The **macro** operator is syntactic sugar for (def name (operator (args) ...)
 
-    (def macro
-        (operator (name vars body)
-            (list 'def name
-                (pair
-                    'operator
-                    (pair vars (pair body rest))))))
-    
-    (macro fun (name vars body)
+```scheme
+(def macro
+    (operator (name vars body)
         (list 'def name
             (pair
-                'fn
-                (pair vars (pair body rest)))))
+                'operator
+                (pair vars (pair body rest))))))
+    
+(macro fun (name vars body)
+    (list 'def name
+        (pair
+            'fn
+            (pair vars (pair body rest)))))
+```
 
 Many core operators - such as when, cond, case, let, for, and while - are defined in terms of more primitive ones.
 
-    (macro when (pred)
-        (qq
-            (if (unq pred)
-                (seq (unqs rest))
-                null)))
+```scheme
+(macro when (pred)
+    (qq
+        (if (unq pred)
+            (seq (unqs rest))
+            null)))
+```
 
 Operators, like functions...  
 ...close over their current lexical environment  
