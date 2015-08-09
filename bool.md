@@ -6,11 +6,13 @@ A **bool** is either **true** or **false**.
 
 **(bool? x)**
 
-    (bool? true) -> true
-    (bool? false) -> true
-    (bool? null) -> false
-    (bool? "true") -> false
-    (bool? 0) -> false
+```scheme
+(bool? true) -> true
+(bool? false) -> true
+(bool? null) -> false
+(bool? "true") -> false
+(bool? 0) -> false
+```
 
 ## messages
 
