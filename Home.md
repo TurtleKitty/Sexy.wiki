@@ -14,7 +14,7 @@ The name is a play on "S-expressions".
 
 ## Global Objects and Functions
 
-[[\+|\+]] [[-|-]] [[*|*]] [[/|/]] [[=|=]] [[!=|!=]] [[>|>]] [[>=|>=]] [[<|<]] [[<=|<=]] [[div|div]] [[rem|rem]] [[mod|mod]] [[and?|and?]] [[or?|or?]] [[not|not]] [[nand|nand]] [[nor|nor]] [[xor|xor]] [[is?|is?]] [[isa?|isa?]] [[null?|null?]] [[bool?|bool?]] [[num?|num?]] [[int?|int?]] [[real?|real?]] [[rune?|rune?]] [[fn?|fn?]] [[symbol?|symbol?]] [[vector?|vector?]] [[text?|text?]] [[pair?|pair?]] [[list?|list?]] [[pair|pair]] [[list|pair]] [[vector|vector]] [[record|record]] [[object|object]] [[identity|identity]] [[curry|curry]] [[compose|compose]] [[append|append]] [[apply|apply]] [[gensym|gensym]] [[range|range]] [[ndx|ndx]] [[repl|repl]] [[rand|rand]] [[fetch|fetch]] [[send|send]] [[math|math]] [[json|json]] [[uuid|uuid]] [[parse|parse]] [[cat|cat]]
+[[+|arithmetic]] [[-|arithmetic]] [[*|arithmetic]] [[/|arithmetic]]  [[div|arithmetic]] [[rem|arithmetic]] [[mod|arithmetic]] [[is?|equality]] [[=|equality]] [[!=|equality]] [[>|comparison]] [[>=|comparison]] [[<|comparison]] [[<=|comparison]] [[and?|and?]] [[or?|or?]] [[not|not]] [[nand|nand]] [[nor|nor]] [[xor|xor]] [[isa?|isa?]] [[null?|null]] [[bool?|bool]] [[num?|number]] [[int?|number]] [[nint?|number]] [[rune?|rune]] [[fn?|function]] [[symbol?|symbol]] [[vector?|vector]] [[text?|text]] [[pair?|pair]] [[list?|pair]] [[pair|pair]] [[list|pair]] [[vector|vector]] [[record|record]] [[object|object]] [[identity|identity]] [[curry|curry]] [[compose|compose]] [[append|append]] [[apply|apply]] [[gensym|gensym]] [[range|range]] [[ndx|ndx]] [[repl|repl]] [[rand|rand]] [[fetch|fetch]] [[send|send]] [[math|math]] [[json|json]] [[uuid|uuid]] [[parse|parse]] [[cat|cat]] [[make-env|make-env]]
 
 ## Operating System Interface
 
