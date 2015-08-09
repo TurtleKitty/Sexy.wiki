@@ -1,0 +1,8 @@
+## xor
+
+```scheme
+(xor 0 0) -> false
+(xor 1 0) -> true
+(xor 0 1) -> true
+(xor 1 1) -> false
+```
