@@ -9,7 +9,7 @@ This opens a new scope with new variables.  It is syntactic sugar for (fn ...).
 -> ((fn (x y) ...) 1 2)
 ```
 
-A **let** operator can have a label, allowing for recursion without affecting the enclosing environment.
+A **let** operator can have a label, allowing for recursion without adding a name to the enclosing environment.
 
 ```scheme
 (def things '(1 2 3))
