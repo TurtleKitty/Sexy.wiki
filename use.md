@@ -2,4 +2,7 @@
 
 The use operator is syntactic sugar for load.
 
-(use name path ...) -> (def name (load path ...))
+```scheme
+(use name path ...)
+    -> (def name (load path ...))
+```
