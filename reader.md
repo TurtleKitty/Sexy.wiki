@@ -23,7 +23,7 @@ Quoted strings of characters are read as [[texts|text]].
 "Shallow Then Halo"
 ```
 
-There are also the (text: ...) and (template: ...) forms for generating **text**s.
+There are also the (text: ...) and (template: ...) forms for generating texts.
 
 ```scheme
 (text: ((\w+)\s*:\s*((\w+)&(\d+))))
@@ -71,4 +71,12 @@ The (rem: ...) form comments out multple lines.
 (rem:
     This module is a hack, and a really bad idea, but I'm short on time.
     (this list is never evaluated.))
+```
+
+(pair: ...), (vector: ...), and (record: ...) read in literal structures.
+
+```scheme
+(pair: x y) -> (pair 'x 'y)
+(record: x 1 y 2 z (+ x y)) -> (record 'x 1 'y 2 z '(+ x y))
+(vector: x y z (1 2 3)) -> (vector 'x 'y 'z (list 1 2 3))
 ```
