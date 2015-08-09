@@ -11,19 +11,21 @@ A **number** may be an **int**, a fraction, or a float.
 
 **(nint? x)** -> returns true if x is a number, but not an integer
 
-    (num? 1) -> true
-    (num? 1/2) -> true
-    (num? 2.3) -> true
+```scheme
+(num? 1) -> true
+(num? 1/2) -> true
+(num? 2.3) -> true
     
-    (int? 1) -> true
-    (int? 2/1) -> true
-    (int? 2.0) -> true
-    (int? 1/2) -> false
-    (int? 2.3) -> false
+(int? 1) -> true
+(int? 2/1) -> true
+(int? 2.0) -> true
+(int? 1/2) -> false
+(int? 2.3) -> false
     
-    (nint? 1) -> false
-    (nint? 1/2) -> true
-    (nint? 2.3) -> true
+(nint? 1) -> false
+(nint? 1/2) -> true
+(nint? 2.3) -> true
+```
 
 ## messages
 
