@@ -3,9 +3,15 @@
 This object contains two functions: **parse** and **stringify**.
 
 ```scheme
-(json.parse (text: { "foo": 1, "bar": [ 2, 3 ], "baz": { "x": 1, "y": 2 }}))
-    -> (record: foo 1 baz (record: x 1 y 2) bar (vector: 2 3))
+(def t (text: { "foo": 1, "bar": [ 2, 3 ], "baz": { "x": 1, "y": 2 }}))
+    -> "{ \"foo\": 1, \"bar\": [ 2, 3 ], \"baz\": { \"x\": 1, \"y\": 2 }}"
 
-(json.stringify (: foo 1 bar '(2 3) baz (: x 1 y 2)))
-    -> "{\"baz\":{\"x\":1,\"y\":2},\"foo\":1,\"bar\":[2,3]}"
+(def r (: foo 1 bar '(2 3) baz (: x 1 y 2)))
+    -> (record: baz (record: y 2 x 1) foo 1 bar (2 3))
+
+(json.parse t)
+    -> (record: baz (record: x 1 y 2) bar (vector: 2 3) foo 1)
+
+(json.stringify r)
+    -> "{\"bar\":[2,3],\"foo\":1,\"baz\":{\"x\":1,\"y\":2}}"
 ```
