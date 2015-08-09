@@ -4,12 +4,14 @@ This defines the function that will be called when the program is imported as a 
 It can accept arguments and options just like any other function.  
 It can return any value.  The return value will be the value of the (load ...) expression that imported the module.
 
-    ; foo.sex
+```scheme
+; foo.sex
 
-    (lib (x y)
-        (list x y 5))
+(lib (x y)
+    (list x y 5))
 
-    ; bar.sex
+; bar.sex
 
-    (use fooner (load "foo.sex" 2 3)) -> (2 3 5)
-    (fooner.map (_ (* _ 2))) -> (4 6 10)
+(use fooner (load "foo.sex" 2 3)) -> (2 3 5)
+(fooner.map (_ (* _ 2))) -> (4 6 10)
+```
