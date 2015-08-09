@@ -34,5 +34,5 @@ This operator is used for looping.  **while** loops until the given predicate ex
 
     -> (9 36)
 
-Note: used within a while loop, [[return|return]] will return from the loop, rather than the enclosing function.  This is because while is implemented using [[let|let]], which is itself implemented using [[fn|function]].  To get the desired behavior, try (return (while ... (last ...) ...)).
+Note: used within a **while** loop, [[return|function]] will return from the loop, rather than the enclosing function.  This is because while is implemented using [[let|let]], which is itself implemented using [[fn|function]].  To get the desired behavior, try (return (while ... (last ...) ...)).
 
