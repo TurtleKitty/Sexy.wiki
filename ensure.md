@@ -4,12 +4,14 @@ This is the only global operator that affects both the user continuation and the
 
 No continuation can be captured across an ensure.  It behaves like [[gate|gate]] in this respect.
 
-    (def x 1)
+```scheme
+(def x 1)
     
-    (ensure
-        (fn () (set! x 3)) 
-        (seq
-            (set! x 5)
-            (+ 2 x))) -> 7
+(ensure
+    (fn () (set! x 3)) 
+    (seq
+        (set! x 5)
+        (+ 2 x))) -> 7
 
-    x -> 3
+x -> 3
+```
