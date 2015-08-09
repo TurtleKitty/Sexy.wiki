@@ -2,10 +2,12 @@
 
 This operator tests a predicate and throws an error if it returns false. 
 
-    (def x 1)
+```scheme
+(def x 1)
 
-    (assert (+ x y))
-    -> true
+(assert (+ x 1))
+-> true
 
-    (assert (+ x y))
-    -> ERROR (assertion-failed (+ x y)))
+(assert (- x 1))
+-> ERROR (assertion-failed (- x 1))
+```
