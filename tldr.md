@@ -18,9 +18,25 @@ Single characters are called [[runes|rune]] in Sexy and are preceded by a dollar
 
 A [[symbol|symbol]] names a value.  They make the best record keys and object messages.
 
-A string of runes is called a [[text|text]].  They have built-in messages for dealing with regexen.
+A string of runes is called a [[text|text]].  They have built-in messages for dealing with regexen.  They are normally delimited by quotes ("Hi guys!\n"), but there are also reader literals for unescaped quoting (text: ...) and string interpolation (template: ...).
 
-[pair|pair]] [[vector|vector]] [[record|record]] [[fn|function]] [[operator|operator]] [[env|environment]] [[port|port]] [[socket|socket]] [[object|object]]
+The humble [[pair|pair]] is the simplest compound data structure.  Lists are made from pairs, and Sexy code is made from lists.
+
+A [[vector|vector]] is like a heterogeneous array.
+
+A [[record|record]] is an unordered set of pairs (hashtables, under the hood).
+
+Every Sexy [[function|function]] is first class, is variadic, and can accept arbitrary optional arguments. 
+
+Sexy [[operators|operator]] are functions that run at compile time.  They alter source code to create new syntax.
+
+Sexy [[environments|environment]] are first-class as well.  They can be access with the **env** operator.
+
+A [[port|port]] is a stream of runes.  Input ports have a number of useful parsing primitives.  Output ports can write, print, or say things to the outside world.
+
+Sexy supports both [[tcp|tcp-socket]] and [[unix|fs-socket]] sockets.
+
+Programmers can create their own data types with the [[object|object]] function.  The **auto:** option allows the creation of thunks that auto-execute on message reception.  The **resend:** keyword allows an object to easily delegate messages to another object.  The **default:** keyword allows an object to answer arbitrary messages it does not understand.
 
 ## Binding and assignment
 
@@ -42,7 +58,7 @@ Execute the given expressions in sequence, returning the value of the last one. 
     true)
 ```
 
-## conditionals
+## Conditionals
 
 ```scheme
 
@@ -68,6 +84,81 @@ Execute the given expressions in sequence, returning the value of the last one. 
 
 ```
 
+## Functions
+
+```scheme
+(def square
+    (fn (x)
+        (* x x)))
+
+(fun square-2 (x)
+    (* x x))
+
+(def square-3
+    (_ (* _ _)))
+```
+
+## Recursion and loops
+
+Sexy has tail-call optimization, so a program written in tail-recursive form can loop forever without blowing the stack.  [[let|let]] is useful for anonymous recursion.  The [[while|while]] form has **next** and **last** operators.  [[for|for]] has **next**, **last**, and **redo**.
+
+```scheme
+(let loop (x items.head xs items.tail acc ())
+    (if items.tail
+        (send (pair x acc) 'reverse)
+        (loop xs.head xs.tail (pair x acc))))
+
+(let (i 0 total 0)
+    (while (< i 20)
+        (set! total (+ total i))
+        (set! i i.inc)
+        (list i total)))
+
+    -> (20 190)
+
+(for (i 0 total 0) (<= i 20) (set! i i.inc)
+    (set! total (+ total i))
+    total)
+
+    -> 210
+```
+
+## Quoting
+
+```scheme
+(def foo 17)
+(def bar (list 1 2 3))
+
+foo
+    -> 17
+
+(quote foo)
+    -> foo
+
+'foo
+    -> foo
+
+bar
+    -> (1 2 3)
+
+'bar
+    -> bar
+
+(qq (foo bar))
+    -> (foo bar)
+
+(qq ((unq foo) (unq bar)))
+    -> (17 (1 2 3))
+
+`(,foo ,bar)
+    -> (17 (1 2 3))
+
+(qq ((unq foo) (unqs bar)))
+    -> (17 1 2 3)
+
+`(,foo @bar)
+    -> (17 1 2 3)
+```
 
 Sexy has a number of fun features:
 
