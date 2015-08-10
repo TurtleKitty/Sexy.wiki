@@ -134,7 +134,20 @@ This is the interface to the file system.
     -> "(foo bar baz)"
 
 (sys.fs.stat tmp)
-    -> (vector: 74704580 33188 1 1000 1000 13 1439126396.0 1439126398.0 1439126398.0 31 0 4096 8)
+    -> (vector:
+           74704580
+           33188
+           1
+           1000
+           1000
+           13
+           1439126396.0
+           1439126398.0
+           1439126398.0
+           31
+           0
+           4096
+           8)
 
 (sys.fs.mv tmp nu-tmp)
     -> 13 ; runes transferred
@@ -307,7 +320,12 @@ Send and receive *nix signals.
     (sys.signal.handle
         sys.signal.term
         (fn (s)
-            (sys.say "Aw, man... TERM? That is cold, buddy. I ain't talkin to you no more.")
+            (sys.say
+                (text:
+Aw, man... TERM?
+That is cold, buddy.
+I ain't talkin to you no more.
+                ))
             (sys.signal.mask sys.signal.hup)
             (sys.signal.mask sys.signal.int)
             (sys.signal.mask sys.signal.quit)
