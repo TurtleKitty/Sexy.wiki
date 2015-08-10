@@ -184,15 +184,39 @@ Lists that begin with something other than a keyword are interpreted as code.  T
 As mentioned, a tail-recursive Sexy program can loop forever without devouring all the RAM.
 
 ### Immutable global environment
-* classless object machinery for easy composition and delegation
-* delimited lexical scope
-* first-class environments
-* first-class delimited continuations
+
+The Sexy global environment is sacred.  Its names cannot be reassigned or shadowed.  This helps eliminate a certain class of symbol capture problems with macros.  So long as your operators are pure - that is, relying only on global operators and functions or other pure operators - you should have little to fear.  **fn** will always mean **fn**.
+
+### Classless object machinery for easy composition and delegation
+
+[[The Sexy object system|object]] resembles Self more than Smalltalk or Java.  There are no built-in classes, per se.  An object is a single entity, created to respond to certain messages; a "class" is nothing more than a factory function that takes some arguments and returns a particular kind of object.  The **auto:** keyword tells an object to execute the thunk named as an auto, rather than returning it.  The **resend:** keyword allows for an object to delegate messages to as many other objects as it likes, all without tears.  **default:** allows objects to answer a message it doesNotUnderstand.
+
+### Delimited lexical scope
+
+Like Scheme, Sexy is lexically-scoped by default.  However, the [[wall|wall]] operator allows one to delimit the extent to which subforms can capture the enclosing environment.
+
+### First-class environments
+
+The [[env|environment]] operator grants access to the local environment object.
+
+### First-class delimited continuations
+
+First class sub-continuation capture gives the programmer the ability to build coroutines, dynamic scope, backtracking, or any other fancy control structure without some of the [sorrow](http://okmij.org/ftp/continuations/against-callcc.html) of full continuation capture.
+
+[[gate|gate]] and [[capture|capture]] correspond to **reset** and **shift** in the academic literature on delimited continuations.
+
+
 * object capability security on operating system interfaces
+
 * restartable exceptions
+
 * dirty Common-Lisp-style macros
+
 * lexically scoped module import via HTTP
+
 * parameterized, recursive modules
+
 * generic functions with predicate dispatch
+
 * reader literals for text construction and variable interpolation
 
