@@ -9,7 +9,7 @@ Below is a detailed manual on the core data types, operators, objects, and funct
 
 ## Core Data Types
 
-[[null|null]] [[bool|bool]] [[int|number]] [[number|number]] [[rune|rune]] [[symbol|symbol]] [[text|text]] [[pair|pair]] [[vector|vector]] [[record|record]] [[fn|function]] [[operator|operator]] [[env|environment]] [[port|port]] [[socket|socket]] [[object|object]]
+[[null|null]] [[bool|bool]] [[int|number]] [[number|number]] [[rune|rune]] [[symbol|symbol]] [[text|text]] [[pair|pair]] [[vector|vector]] [[record|record]] [[fn|function]] [[operator|operator]] [[env|environment]] [[port|port]] [[fs-socket|fs-socket]] [[tcp-socket|tcp-socket]] [[object|object]]
 
 ## Global Operators
 
