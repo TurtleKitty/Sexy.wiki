@@ -3,12 +3,18 @@
 ## Hello, world!
 
 ```scheme
-(sys.say "Hello, world!")
+(sys.say "Hello, I'm Johnny Cash.")
 ```
 
 ## Data types
 
+[[null|null]] lacks value.  It's not equal to anything but itself.  It answers almost every message with **null**.
 
+[[true|bool]] and [[false|bool]] are the boolean values.  null, 0, "", and empty lists, vectors, records, and objects evaluate to false in a boolean context.  All other values evaluate to true.
+
+Sexy, like most programming languages, has [[numbers|number]].
+
+Single characters are called [[runes|rune]] in Sexy and are preceded by a dollar sign: $x,  [[symbol|symbol]] [[text|text]] [[pair|pair]] [[vector|vector]] [[record|record]] [[fn|function]] [[operator|operator]] [[env|environment]] [[port|port]] [[socket|socket]] [[object|object]]
 
 ## Binding and assignment
 
