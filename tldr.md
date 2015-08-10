@@ -129,35 +129,19 @@ Sexy has tail-call optimization, so a program written in tail-recursive form can
 (def foo 17)
 (def bar (list 1 2 3))
 
-foo
-    -> 17
+foo  -> 17
+(quote foo) -> foo
+'foo -> foo
 
-(quote foo)
-    -> foo
+bar  -> (1 2 3)
+'bar -> bar
 
-'foo
-    -> foo
+(qq (foo bar)) -> (foo bar)
+(qq ((unq foo) (unq bar))) -> (17 (1 2 3))
+`(,foo ,bar) -> (17 (1 2 3))
 
-bar
-    -> (1 2 3)
-
-'bar
-    -> bar
-
-(qq (foo bar))
-    -> (foo bar)
-
-(qq ((unq foo) (unq bar)))
-    -> (17 (1 2 3))
-
-`(,foo ,bar)
-    -> (17 (1 2 3))
-
-(qq ((unq foo) (unqs bar)))
-    -> (17 1 2 3)
-
-`(,foo @bar)
-    -> (17 1 2 3)
+(qq ((unq foo) (unqs bar))) -> (17 1 2 3)
+`(,foo @bar) -> (17 1 2 3)
 ```
 
 ## Features
