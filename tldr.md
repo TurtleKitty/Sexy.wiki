@@ -219,9 +219,5 @@ All operating system services are contained in the [[sys|sys]] object, which is 
 
 ### Reader literals for text construction and variable interpolation
 
-Sexy has a few convenient literals.
-
-**'** is short for (quote ...), as in most Lisps.
-
-**`** is short for (qq ...), which is Sexy's quasiquote operator.  **,** and **@** are short for unq and unqs.  Old Lispers should note the lack of a comma before the at-sign.
+Sexy has a few convenient [[reader literals|reader]] inspired by Lisp and Perl.
 
