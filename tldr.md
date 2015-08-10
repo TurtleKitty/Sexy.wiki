@@ -150,7 +150,7 @@ Sexy has a number of fun features.
 
 ### Lisp-1 syntax
 
-Sexy code is composed of [S-expressions](https://en.wikipedia.org/wiki/S-expression), except that it does not recognized dotted pairs.  Structures in parentheses are assumed to be lists unless they begin with a keyword, indicating a reader literal.  There are special [[literals|reader literals]] for quasiquotation and such as well.
+Sexy code is composed of [S-expressions](https://en.wikipedia.org/wiki/S-expression), except that it does not recognized dotted pairs.  Structures in parentheses are assumed to be lists unless they begin with a keyword, indicating a reader literal.  There are special [[literals|reader]] for quasiquotation and such as well.
 
 ```scheme
 (1 2 3) -> list
