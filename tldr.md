@@ -14,7 +14,13 @@
 
 Sexy, like most programming languages, has [[numbers|number]].
 
-Single characters are called [[runes|rune]] in Sexy and are preceded by a dollar sign: $x,  [[symbol|symbol]] [[text|text]] [[pair|pair]] [[vector|vector]] [[record|record]] [[fn|function]] [[operator|operator]] [[env|environment]] [[port|port]] [[socket|socket]] [[object|object]]
+Single characters are called [[runes|rune]] in Sexy and are preceded by a dollar sign: $A, $x, $λ, $א, $象.  There are special rune literals for whitespace: $space, $tab, $lf, and $cr.
+
+A [[symbol|symbol]] names a value.  They make the best record keys and object messages.
+
+A string of runes is called a [[text|text]].  They have built-in messages for dealing with regexen.
+
+[pair|pair]] [[vector|vector]] [[record|record]] [[fn|function]] [[operator|operator]] [[env|environment]] [[port|port]] [[socket|socket]] [[object|object]]
 
 ## Binding and assignment
 
