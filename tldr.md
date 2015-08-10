@@ -222,7 +222,7 @@ The [[env|environment]] operator grants access to the local environment object.
 
 ### First-class delimited continuations
 
-First class sub-continuation capture gives the programmer the ability to build coroutines, dynamic scope, backtracking, or any other fancy control structure without some of the [sorrow](http://okmij.org/ftp/continuations/against-callcc.html) of full continuation capture.
+First class sub-continuation capture gives the programmer the ability to build coroutines, generators, backtracking, or any other fancy control structure without some of the [sorrows](http://okmij.org/ftp/continuations/against-callcc.html) of full continuation capture.
 
 [[gate|gate]] and [[capture|capture]] correspond to **reset** and **shift** in the academic literature on delimited continuations.
 
