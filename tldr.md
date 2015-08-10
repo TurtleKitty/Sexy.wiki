@@ -14,13 +14,13 @@
 
 Sexy, like most programming languages, has [[numbers|number]].
 
-Single characters are called [[runes|rune]] in Sexy and are preceded by a dollar sign: $A, $x, $λ, $א, $象.  There are special rune literals for whitespace: $space, $tab, $lf, and $cr.
+Single characters are called [[runes|rune]] in Sexy and are preceded by a dollar sign: **$A, $x, $λ, $א, $象**.  There are special rune literals for whitespace: **$space, $tab, $lf, and $cr.**
 
 A [[symbol|symbol]] names a value.  They make the best record keys and object messages.
 
 A string of runes is called a [[text|text]].  They have built-in messages for dealing with regexen.  They are normally delimited by quotes ("Hi guys!\n"), but there are also reader literals for unescaped quoting (text: ...) and string interpolation (template: ...).
 
-The humble [[pair|pair]] is the simplest compound data structure.  Lists are made from pairs, and Sexy code is made from lists.
+The humble [[pair|pair]] is the simplest compound data structure.  Pairs form into lists and trees, and Sexy code is made from these.
 
 A [[vector|vector]] is like a heterogeneous array.
 
@@ -189,18 +189,39 @@ First class sub-continuation capture gives the programmer the ability to build c
 
 [[gate|gate]] and [[capture|capture]] correspond to **reset** and **shift** in the academic literature on delimited continuations.
 
+### Restartable exceptions
 
-* object capability security on operating system interfaces
+The [[guard|guard]] operator adds an handler to the error continuation, which is separate from user-level delimited continuations.  A handler can do one of three things: return a default value to the enclosing scope, retry the computation from the sub-form where it errored by providing another value, or throw an error itself, at which point the next handler in the error continuation is called.
 
-* restartable exceptions
+### Lexically scoped module import via HTTP
 
-* dirty Common-Lisp-style macros
+Modules are imported via [[load|load]] or [[use|use]].  The pathname given can be a local filesystem path, an HTTP or HTTPS uri, or a symbol with a corresponding function in ~/.sexy/symbols.sex.
 
-* lexically scoped module import via HTTP
+Modules [[accept arguments and return a value|lib]].  This value must normally be assigned to a name in the local environment.  Modules do not affect the importing environment or continuations at run time; the [[syntax|syntax]] operator, if present, will affect the importing environment at compile time.
 
-* parameterized, recursive modules
+The same module may be imported at different points in the same program, with different arguments, and return a different value in each case.
 
-* generic functions with predicate dispatch
+### Parameterized, recursive modules
 
-* reader literals for text construction and variable interpolation
+Because modules accept arguments and return a value, they can be recursive.  A module with a termination clause in its [[lib|lib]] function can import itself, and separate modules can be mutually recursive.  The dependencies don't have to form a DAG.
+
+### Object capability security on operating system interfaces
+
+All operating system services are contained in the [[sys|sys]] object, which is available only to the top level program.  Libraries that wish to print, fork processes, or open files must be passed this capability from the top level.  Requesting certain items from **sys** should be part of the module's [[lib|lib]] signature, if necessary.
+
+### Generic functions with predicate dispatch
+
+[[gen|generic]] and [[spec|generic]] allow the programmer to create generic functions that dispatch based on arbitrary predicate expressions.  It's one crazy answer to the [expression problem](https://en.wikipedia.org/wiki/Expression_problem).
+
+### Old dirty macros
+
+[[Macros|macro]] are one area in which Sexy takes after Common Lisp more than Scheme.  Sexy [[operators|operator]] use ordinary Sexy code to transform source code at compile time.  This allows user-level creation of custom syntax.
+
+### Reader literals for text construction and variable interpolation
+
+Sexy has a few convenient literals.
+
+**'** is short for (quote ...), as in most Lisps.
+
+**`** is short for (qq ...), which is Sexy's quasiquote operator.  **,** and **@** are short for unq and unqs.  Old Lispers should note the lack of a comma before the at-sign.
 
