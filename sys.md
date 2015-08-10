@@ -294,7 +294,6 @@ Send and receive *nix signals.
         (sys.proc.sleep 1)
         (greeter))
     (fun sulker ()
-        (sys.say "Hi, buddy!")
         (sys.proc.sleep 5)
         (sulker))
     (sys.signal.handle
@@ -393,9 +392,8 @@ I ain't talkin to you no more.
 (sys.say "KILL")
 (sys.signal.send buddy-pid sys.signal.kill)
 
-
 Forking Buddy...
-Buddy PID: 15855
+Buddy PID: 32498
 Buddy handlers online.
 Hi, buddy!
 Hi, buddy!
@@ -422,14 +420,11 @@ Hi, buddy!
 Hi, buddy!
 TERM
 Aw, man... TERM? That is cold, buddy. I ain't talkin to you no more.
-Hi, buddy!
 QUIT
-Hi, buddy!
 TERM
 CONT
 YES! I knew you loved me.
 Aw, man... TERM? That is cold, buddy. I ain't talkin to you no more.
-Hi, buddy!
 STOP
 CONT
 YES! I knew you loved me.
