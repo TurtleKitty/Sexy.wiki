@@ -191,7 +191,7 @@ First class sub-continuation capture gives the programmer the ability to build c
 
 ### Restartable exceptions
 
-The [[guard|guard]] operator adds an handler to the error continuation, which is separate from user-level delimited continuations.  A handler can do one of three things: return a default value to the enclosing scope, retry the computation from the sub-form where it errored by providing another value, or throw an error itself, at which point the next handler in the error continuation is called.
+The [[guard|guard]] operator adds a handler to the error continuation, which is separate from user-level delimited continuations.  A handler can do one of three things: return a default value to the enclosing scope, retry the computation from the sub-form where it errored by providing another value, or throw an error itself, at which point the next handler in the error continuation is called.
 
 ### Lexically scoped module import via HTTP
 
