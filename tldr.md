@@ -160,11 +160,30 @@ bar
     -> (17 1 2 3)
 ```
 
-Sexy has a number of fun features:
+## Features
 
-* Lisp-1 syntax
-* tail-call optimization
-* immutable global environment
+Sexy has a number of fun features.
+
+### Lisp-1 syntax
+
+Sexy code is composed of [S-expressions](https://en.wikipedia.org/wiki/S-expression), except that it does not recognized dotted pairs.  Structures in parentheses are assumed to be lists unless they begin with a keyword, indicating a reader literal.  There are special [[literals|reader literals]] for quasiquotation and such as well.
+
+```scheme
+(1 2 3) -> list
+(pair: x y) -> pair
+(vector: 1 2 3) -> vector
+(record: x 1 y 2) -> record
+```
+
+There is a single namespace for data and procedures, as in Scheme.
+
+Lists that begin with something other than a keyword are interpreted as code.  The head of the list (the first item) should be either an operator, a function, or another object that responds to the **apply** message.
+
+### Tail-call optimization
+
+As mentioned, a tail-recursive Sexy program can loop forever without devouring all the RAM.
+
+### Immutable global environment
 * classless object machinery for easy composition and delegation
 * delimited lexical scope
 * first-class environments
