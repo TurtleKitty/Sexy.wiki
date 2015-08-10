@@ -8,7 +8,7 @@ This operator creates a generic function with a default behavior that is execute
 This operator creates a specific behavior for a generic function that is executed if its predicate returns true.  The first expression after the argument list should be a predicate expression; subsequent expressions form the body of the **spec**.
 
 ```scheme
-(gen nosuke 'murakami) ; default case
+(gen nosuke 'murakami arity: 7) ; default case
 
 (spec nosuke (x) 
     x.pos?
