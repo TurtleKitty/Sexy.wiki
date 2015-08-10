@@ -5,9 +5,7 @@ Sexy is an object-oriented dialect of Lisp inspired by Scheme, Self, and Perl.
 
 The name is a play on "S-expressions".
 
-Below is a detailed manual on the core data types, operators, objects, and functions of the system.
-
-Here is a [[TL;DR|tldr]].
+Below is a detailed manual on the core data types, operators, objects, and functions of the system. Here is a [[TL;DR|tldr]].
 
 ## Core Data Types
 
