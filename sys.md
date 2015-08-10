@@ -228,7 +228,7 @@ socks.tail.read-line
     -> "Hi!"
 ```
 
-**sys.tcp**
+**sys.tcp**  
 Your gateway to the Internet.
 
 ```scheme
