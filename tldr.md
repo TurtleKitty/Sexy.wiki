@@ -1,9 +1,45 @@
 # TL;DR
 
+## Basic usage
+
+The Sexy bootstrap interpreter is written in [Chicken Scheme](http://www.call-cc.org/).  
+You'll need this to compile and run it.
+
+```bash
+cd Sexy_github_repo_directory
+sh ./bin/get_eggs.sh   # may need to run this part as root
+sh ./bin/compile.sh
+sh ./bin/run_tests.sh
+```
+
+Compilation should take a minute or two.  run_tests.sh will execute a few hundred tests written in Sexy. This should give the user a feel for whether the compilation worked.
+
+```bash
+./sexy 
+
+Usage:
+
+sexy repl
+sexy exec "<code string>"
+sexy run <filename>
+sexy check <filename>
+sexy expand <filename>
+sexy compile <filename>
+sexy clean
+```
+The Sexy executable responds to the seven messages above.
+
 ## Hello, world!
 
+```bash
+rlwrap ./sexy repl  # you don't have to use rlwrap to run the REPL, but I can't recommend it enough
+```
+
 ```scheme
-(sys.say "Hello, I'm Johnny Cash.")
+(sexy) (sys.say "Hello, I'm Johnny Cash.")
+Hello, I'm Johnny Cash.
+null
+(sexy)
 ```
 
 ## Data types
