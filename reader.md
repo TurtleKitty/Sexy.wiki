@@ -30,7 +30,7 @@ There are also the (text: ...) and (template: ...) forms for generating texts.
     -> "((\\w+)\\s*:\\s*((\\w+)&(\\d+)))"
 
 (let (x 2 y 3)
-    (template: x: {{ x }} y: {{ y }} (z: {{ (+ x y) }})
+    (template: x: {{ x }} y: {{ y }} (z: {{ (+ x y) }})))
         -> "x: 2 y: 3 (z: 5)"
 ```
 
