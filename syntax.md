@@ -3,7 +3,7 @@
 This operator exports names bound to operators when called via **load**.
 
 ```scheme
-; foo.sex
+; foo.sxy
 
 (macro m1 (x y z)
     (list 'quote (list x y z)))
@@ -16,9 +16,9 @@ This operator exports names bound to operators when called via **load**.
     (list 'fn (list 'v)
         (list '* 'v (+ x (* 2 y) (* 4 z)))))
 
-; bar.sex
+; bar.sxy
 
-(use foo "foo.sex")
+(use foo "foo.sxy")
 (quote-xyz 1 2 3) -> (quote (1 2 3)) -> (1 2 3)
 ((calc-xyz 1 2 3) 4) -> ((fn (v) (* v (+ 1 (* 2 2) (* 4 3)))) 4) -> 68
 ```
