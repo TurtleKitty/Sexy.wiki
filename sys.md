@@ -107,10 +107,10 @@ This is the interface to the file system.
 
 ```scheme
 (sys.fs.read "foo.txt")
-    -> #<input port "foo.sex"\>
+    -> #<input port "foo.txt"\>
 
 (sys.fs.write "foo.txt")
-    -> #<output port "foo.sex">
+    -> #<output port "foo.txt">
 
 (def tmp sys.fs.tmp)
     -> "/tmp/tempb737.13031.tmp"
@@ -442,12 +442,12 @@ All operating system interfaces are contained within **sys** - if an imported mo
 
 ```scheme
 
-; foo.sex
+; foo.sxy
 
 #!/usr/bin/sexy run
-(load "bar.sex" sys.say sys.proc)
+(load "bar.sxy" sys.say sys.proc)
 
-; bar.sex
+; bar.sxy
 
 (lib (say proc)
     (fun f ()
@@ -465,7 +465,7 @@ All operating system interfaces are contained within **sys** - if an imported mo
 
 ; command line
 
-home> ./sexy run foo.sex
+home> ./sexy run foo.sxy
 1
 1
 1
