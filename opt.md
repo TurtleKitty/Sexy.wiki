@@ -14,13 +14,13 @@ This operator accesses the optional arguments sent to a function.
 At the top level of a program, opt holds a list of command line options that were preceded by dashes.
 
 ```scheme
-; foo.sex
+; foo.sxy
 
 (sys.say opt)
 
 ; command line
 
-./sexy run foo.sex -x 1 -y 2 --cheese yes
+./sexy run foo.sxy -x 1 -y 2 --cheese yes
 (record: x 1 y 2 cheese yes)
 ```
 
