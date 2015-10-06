@@ -13,12 +13,12 @@ This operator points to all arguments sent to a function after the formals.
 At the top level of a program, rest holds a list of command line arguments.
 
 ```scheme
-; foo.sex
+; foo.sxy
 
 (sys.say rest)
 
 ; command line
 
-./sexy run foo.sex foo bar baz
+./sexy run foo.sxy foo bar baz
 (foo bar baz)
 ```
