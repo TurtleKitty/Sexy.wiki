@@ -232,7 +232,7 @@ The [[guard|guard]] operator adds a handler to the error continuation, which is 
 
 ### Lexically scoped module import via HTTP
 
-Modules are imported via [[load|load]] or [[use|use]].  The pathname given can be a local filesystem path, an HTTP or HTTPS uri, or a symbol with a corresponding function in ~/.sexy/symbols.sex.
+Modules are imported via [[load|load]] or [[use|use]].  The pathname given can be a local filesystem path, an HTTP or HTTPS uri, or a symbol with a corresponding function in ~/.sexy/symbols.sxy.
 
 Modules [[accept arguments and return a value|lib]].  This value must normally be assigned to a name in the local environment.  Modules do not affect the importing environment or continuations at run time; the [[syntax|syntax]] operator, if present, will affect the importing environment at compile time.
 
