@@ -5,13 +5,13 @@ It can accept arguments and options just like any other function.
 It can return any value.  The return value will be the value of the (load ...) expression that imported the module.
 
 ```scheme
-; foo.sex
+; foo.sxy
 
 (lib (x y)
     (list x y 5))
 
-; bar.sex
+; bar.sxy
 
-(use fooner (load "foo.sex" 2 3)) -> (2 3 5)
+(use fooner (load "foo.sxy" 2 3)) -> (2 3 5)
 (fooner.map (_ (* _ 2))) -> (4 6 10)
 ```
