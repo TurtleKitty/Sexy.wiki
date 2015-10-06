@@ -4,7 +4,7 @@ This operator imports a module into the current lexical scope.
 
 The first argument must be a text or a symbol.  A text can be a local filename, an http url, or an https url.  A symbol path must correspond to a function defined in ~/.sexy/symbols.sxy.  This file is defined for the user if it does not exist; the default symbols.sxy file contains symbols for sexy and github.
 
-Each load symbol is read up to the nearest **/**. Sexy searches for a function of this name in symbols.sex and, if found, calls the function with the rest of the symbol (after the **/**) as a string.
+Each load symbol is read up to the nearest **/**. Sexy searches for a function of this name in symbols.sxy and, if found, calls the function with the rest of the symbol (after the **/**) as a string.
 
 ```scheme
 (load sexy/test/sexy-lib/0)
