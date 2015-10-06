@@ -13,12 +13,12 @@ This is used to execute a set of expressions in order, returning the last one.  
         x)
     x)
 1
--> x
+-> 2
 
 (cond
     0 (foo x y)
     "" (bar (+ x y))
     1 (seq (sys.print (+ x y)) "BAZZED!"))
 4
--> "BAZZED"
+-> "BAZZED!"
 ```
