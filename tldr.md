@@ -73,7 +73,7 @@ A [[port|port]] is a stream of runes.  Input ports have a number of useful parsi
 
 Sexy supports both [[tcp|tcp-socket]] and [[unix|fs-socket]] sockets.
 
-Programmers can create their own data types with the [[object|object]] function.  The **auto:** option allows the creation of thunks that auto-execute on message reception.  The **resend:** keyword allows an object to easily delegate messages to another object.  The **default:** keyword allows an object to answer arbitrary messages it does not understand.
+Programmers can create their own data types with the [[object|object]] function.  The **auto:** option allows the creation of thunks that auto-execute on message reception.  The **resend:** keyword allows an object to easily delegate messages to another object.  The **default:** keyword allows an object to answer arbitrary messages it doesNotUnderstand.
 
 ## Binding and assignment
 
@@ -210,7 +210,7 @@ The Sexy global environment is sacred.  Its names cannot be reassigned or shadow
 
 ### Classless object machinery for easy composition and delegation
 
-[[The Sexy object system|object]] resembles Self more than Smalltalk or Java.  There are no built-in classes or prototypes, per se.  An object is a single entity, created to respond to certain messages; a "class" is nothing more than a factory function that takes some arguments and returns a particular kind of object.  The **auto:** keyword tells an object to execute the thunk named as an auto, rather than returning it.  The **resend:** keyword allows for an object to delegate messages to as many other objects as it likes.  **default:** allows objects to answer a message it doesNotUnderstand.
+[[The Sexy object system|object]] resembles Self more than Smalltalk or Java.  There are no built-in classes or prototypes, per se.  An object is a single entity, created to respond to certain messages; a "class" is nothing more than a factory function that takes some arguments and returns a particular kind of object.  The **auto:** keyword tells an object to execute the thunk named as an auto, rather than returning it.  The **resend:** keyword allows for an object to delegate messages to as many other objects as it likes.  **default:** allows objects to answer any arbitrary message.
 
 ### Delimited lexical scope
 
