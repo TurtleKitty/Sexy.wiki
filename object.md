@@ -30,7 +30,7 @@ Thunks (functions of one argument) can be designated as auto-executing with the 
 (def val 5)
 (fun foo () (+ 10 val))
 (fun bar () (set! val val.inc))
-(def obj (object 'f foo 'b bar auto: (list foo bar)))
+(def obj (object 'f foo 'b bar auto: '(f b)))
 obj.f -> 15
 obj.b -> 6
 val -> 6
