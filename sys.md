@@ -100,7 +100,7 @@ Seed the pseudorandom number generator with the value **n**.
 This is the interface to the file system.  
 **read** and **write** open the given pathname as a port.  
 **from** and **to** each accept a path and a function of one variable that will be passed the opened port.  
-**mv**, **cp**, **ln**, **rm**, **stat**, **pwd**, **cd**, **chroot**, **ls**, **mkdir**, **rmdir**, are gateways to their *nix equivalents.  
+**mv**, **cp**, **ln**, **rm**, **stat**, **pwd**, **cd**, **chroot**, **ls**, **mkdir**, **rmdir**, are gateways to their Linux equivalents.  
 **tmp-dir** behaves like mktmp -d.  
 **listen** creates a unix socket listener.  **connect** connects to a unix socket.  **socket-pair** returns a pair of connected sockets.  
 **symlink?** returns true if the path is a symlink.  For real.
