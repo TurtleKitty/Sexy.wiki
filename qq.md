@@ -9,10 +9,10 @@ The quasiquote operator behaves like quote, but allows for the insertion of valu
     -> (x y "In Our Angelhood" (foo bar baz) foo bar baz)
 ```
 
-The backquote (**`**), comma (**,**), and at-sign (**@**) are syntactic sugar for qq, unq,and unqs, respectively.  The template above can be written more tersely as: 
+The percent (**%**), dollar (**$**), and at-sign (**@**) are syntactic sugar for qq, unq,and unqs, respectively.  The template above can be written more tersely as: 
 
 ```scheme
-`(x y ,x ,y @y)
+%(x y $x $y @y)
     -> (x y "In Our Angelhood" (foo bar baz) foo bar baz)
 ```
 
