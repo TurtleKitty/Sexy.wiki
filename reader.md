@@ -15,7 +15,7 @@ false -> false
 
 Single characters preceded by a dollar sign are read as [[runes|rune]].
 
-    $f -> rune
+    \f -> rune
 
 Quoted strings of characters are read as [[texts|text]].
 
@@ -48,13 +48,14 @@ The single-quote (**'**) is shorthand for (quote ...).
 '(x y z) -> (quote (x y z))
 ```
 
-Backquote (**`**) is shorthand for (qq ...).  
-Within a [[qq|qq]], comma (**,**) and at (**@**) are shorthand for (unq ...) and (unqs ...).
+The percent sign (**%**) is shorthand for (qq ...).  
+Within a [[qq|qq]], dollar-sign (**$**) and at-sign (**@**) are shorthand for (unq ...) and (unqs ...).
+For old Lisp hackers, **`** and **,** also work.  ,@ is just **@**, however.
 
 ```scheme
 (def x 1)
 (def y (list 2 3)) 
-`(foo x y ,x ,y @y)
+%(foo x y $x $y @y)
 -> (qq (foo x y (unq x) (unq y) (unqs y)))
 -> (foo x y 1 (2 3) 2 3)
 ```
