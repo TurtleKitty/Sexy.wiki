@@ -86,7 +86,7 @@ x.2 -> $o
 s.to-list -> ($s $e $x $y $lf)
 ```
 
-**x.to-port** -> transforms the text to a port and returns it.  Useful for parsing.
+**x.to-stream** -> transforms the text to a stream and returns it.  Useful for parsing.
 
 **x.split** -> returns a list of texts split on the given text
 
