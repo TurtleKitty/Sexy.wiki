@@ -73,8 +73,8 @@ Seed the pseudorandom number generator with the value **n**.
 **[[sys.env|sys.env]]** contains environment variables from outside the program.  
 **[[sys.fs|sys.fs]]** is the interface to the file system.  
 **[[sys.proc|sys.proc]]** controls processes.  
-**[[sys.net|sys.net]]** Your gateway to the Internet.  
-**[[sys.signal|sys.signal]]** Send and receive *nix signals.  
+**[[sys.net|sys.net]]** allows network access.  
+**[[sys.signal|sys.signal]]** lets one send and receive *nix signals.  
 
 ### Note
 
