@@ -1,29 +1,29 @@
-# port
+# stream
 
-A **port** is a window to the world outside of Sexy.
+A **stream** is a window to the world outside of Sexy.
 It can be a connection to a file, a pipe, a socket, or even a text.
 Ports can be for input or output.
 Some methods work on both port types; others make sense only for one or the other.
 
 ## predicate
 
-**(port? x)**
+**(stream? x)**
 
 ## messages
 
-**x.type** -> port
+**x.type** -> stream
 
 **x.to-bool** -> true
 
-**x.input?** -> true if input port, false otherwise
+**x.input?** -> true if input stream, false otherwise
 
-**x.output?** -> true if output port, false otherwise
+**x.output?** -> true if output stream, false otherwise
 
-**x.open?** -> true if the port is open, false if it has been closed
+**x.open?** -> true if the stream is open, false if it has been closed
 
-**x.close** -> closes the port
+**x.close** -> closes the stream
 
-## input port messages
+## input stream messages
 
 **x.ready?** -> returns true if there are runes waiting to be read
 
@@ -31,7 +31,7 @@ Some methods work on both port types; others make sense only for one or the othe
 
 ```scheme
 (def sexprs "(foo (bar baz)) (quux 2 3)")
-sexprs.to-port.read
+sexprs.to-stream.read
      -> (foo (bar baz))
 ```
 
@@ -41,7 +41,7 @@ sexprs.to-port.read
 
 ```scheme
 (def fb "foonballardy!!!")
-(let (p fb.to-port)
+(let (p fb.to-stream)
     p.peek-rune -> $f
     p.read-rune -> $f
     p.peek-rune -> $o
@@ -52,7 +52,7 @@ sexprs.to-port.read
 
 ```scheme
 (def fb "foonballardy!!!")
-(let (p fb.to-port)
+(let (p fb.to-stream)
     (p.assert-rune "fo") -> $f
     (p.assert-rune "fo") -> $o
     (p.assert-rune "fo") -> $o
@@ -63,7 +63,7 @@ sexprs.to-port.read
 
 ```scheme
 (def lines "uno\ndos\ntres")
-(let (p lines.to-port)
+(let (p lines.to-stream)
     p.read-line)
         -> "uno"
 ```
@@ -72,7 +72,7 @@ sexprs.to-port.read
 
 ```scheme
 (def lines "uno\ndos\ntres")
-(let (p lines.to-port)
+(let (p lines.to-stream)
     p.to-list)
         -> ("uno" "dos" "tres")
 ```
@@ -83,7 +83,7 @@ sexprs.to-port.read
 
 ```scheme
 (def sexprs "(foo (bar baz)) (quux 2 3)")
-sexprs.to-port.to-sexy
+sexprs.to-stream.to-sexy
     -> ((foo (bar baz)) (quux 2 3))
 ```
 
@@ -91,7 +91,7 @@ sexprs.to-port.to-sexy
 
 ```scheme
 (def fb "foonballardy!!!")
-(let (p fb.to-port)
+(let (p fb.to-stream)
     (p.skip 4)
     p.peek-rune) -> $b
 ```
@@ -100,7 +100,7 @@ sexprs.to-port.to-sexy
 
 ```scheme
 (def fb "foonballardy!!!")
-(let (p fb.to-port)
+(let (p fb.to-stream)
     (p.skip-while "fo")
     p.peek-rune) -> $n
 ```
@@ -109,7 +109,7 @@ sexprs.to-port.to-sexy
 
 ```scheme
 (def fb "foonballardy!!!")
-(let (p fb.to-port)
+(let (p fb.to-stream)
     (p.skip-until "b")
     p.peek-rune) -> $b
 ```
@@ -118,7 +118,7 @@ sexprs.to-port.to-sexy
 
 ```scheme
 (def fb "foonballardy!!!")
-(let (p fb.to-port)
+(let (p fb.to-stream)
     (p.read-token 6)) -> "foonba"
 ```
 
@@ -126,7 +126,7 @@ sexprs.to-port.to-sexy
 
 ```scheme
 (def fb "foonballardy!!!")
-(let (p fb.to-port)
+(let (p fb.to-stream)
     (p.read-token-while "fon")) -> "foon"
 ```
 
@@ -134,7 +134,7 @@ sexprs.to-port.to-sexy
 
 ```scheme
 (def fb "foonballardy!!!")
-(let (p fb.to-port)
+(let (p fb.to-stream)
     (p.read-token-until "!")) -> "foonballardy"
 ```
 
@@ -142,14 +142,14 @@ sexprs.to-port.to-sexy
 
 ```scheme
 (def fb "foonballardy!!!")
-(let (p fb.to-port)
+(let (p fb.to-stream)
     (def tokener (_ (and _.alpha? (!= _ $r))))
     (p.read-token-if tokener)) -> "foonballa"
 ```
 
-## output port messages
+## output stream messages
 
-**(x.write object)** -> Calls the **view** method of the object and prints the result in a way that can be read back in by the input port method **read**.
+**(x.write object)** -> Calls the **view** method of the object and prints the result in a way that can be read back in by the input stream method **read**.
 
 **(x.print object)** -> Prints the object.  Differs from **write** primarily for text objects.
 
