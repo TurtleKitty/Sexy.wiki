@@ -21,5 +21,5 @@ Below is a detailed manual on the core data types, operators, objects, and funct
 
 ## Operating System Interface
 
-[[sys|sys]]
+[[sys|sys]] [[sys.env|sys.env]] [[sys.fs|sys.fs]] [[sys.net|sys.net]] [[sys.proc|sys.proc]] [[sys.signal|sys.signal]]
 
