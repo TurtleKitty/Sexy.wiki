@@ -36,13 +36,6 @@ sys.ts
     -> 1439167942
 ```
 
-**sys.uname**  
-System information.
-
-**sys.hostname**  
-System hostname.
-
-
 **(sys.srand n)**
 
 Seed the pseudorandom number generator with the value **n**.
@@ -77,7 +70,7 @@ Seed the pseudorandom number generator with the value **n**.
 
 **sys** contains sub-objects with specific purposes:
 
-**[[sys.env|sys.env]]** contains environment variables from outside the program.
+**[[sys.env|sys.env]]** contains environment variables from outside the program.  
 **[[sys.fs|sys.fs]]** is the interface to the file system.  
 **[[sys.proc|sys.proc]]** controls processes.  
 **[[sys.net|sys.net]]** Your gateway to the Internet.  
