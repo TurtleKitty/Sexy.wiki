@@ -51,7 +51,7 @@ null
 
 Sexy, like most programming languages, has [[numbers|number]].
 
-Single characters are called [[runes|rune]] in Sexy and are preceded by a dollar sign: **$A, $x, $λ, $א, $象**.  There are special rune literals for whitespace: **$space, $tab, $lf, and $cr.**
+Single characters are called [[runes|rune]] in Sexy and are preceded by a whack: **\A, \x, \λ, \א, \象**.  There are special rune literals for whitespace: **\space, \tab, \lf, and \cr.**
 
 A [[symbol|symbol]] names a value.  They make the best record keys and object messages.
 
@@ -67,9 +67,9 @@ Every Sexy [[function|function]] is first class, is variadic, and can accept arb
 
 Sexy [[operators|operator]] are functions that run at compile time.  They alter source code to create new syntax.
 
-Sexy [[environments|environment]] are first-class as well.  They can be access with the **env** operator.
+Sexy [[environments|environment]] are first-class as well.  They can be accessed with the **env** operator.
 
-A [[port|port]] is a stream of runes.  Input ports have a number of useful parsing primitives.  Output ports can write, print, or say things to the outside world.
+A [[stream|stream]] is a sequence of runes, possibly from outside the program.  Input streams have a number of useful parsing primitives.  Output streams can write, print, or say things to the outside world.
 
 Sexy supports both [[tcp|tcp-socket]] and [[unix|fs-socket]] sockets.
 
@@ -175,10 +175,11 @@ bar  -> (1 2 3)
 
 (qq (foo bar)) -> (foo bar)
 (qq ((unq foo) (unq bar))) -> (17 (1 2 3))
-`(,foo ,bar) -> (17 (1 2 3))
-
-(qq ((unq foo) (unqs bar))) -> (17 1 2 3)
-`(,foo @bar) -> (17 1 2 3)
+(qq ((unq foo) (unqs bar))) -> (17 1 2 3) 
+%($foo $bar) -> (qq ((unq foo) (unq bar))) -> (17 (1 2 3))
+`(,foo ,bar) -> (qq ((unq foo) (unq bar))) -> (17 (1 2 3)) ; included for old Lisp grognards
+%($foo @bar) -> (qq ((unq foo) (unqs bar))) -> (17 1 2 3)
+`(,foo @bar) -> (qq ((unq foo) (unqs bar))) -> (17 1 2 3)  ; ditto.  No , before the @ though.
 ```
 
 ## Features
