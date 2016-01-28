@@ -22,7 +22,7 @@ Sockets come from two places: sys.tcp.connect, or the accept method of a tcp-lis
 
 ## socket messages
 
-**x.read**, **x.read-rune**, **x.peek-rune**, **x.assert-rune**, **x.read-line**, **x.ready?**, **x.skip**, **x.skip-while**, **x.skip-until**, **x.read-token**, **x.read-token-while**, **x.read-token-until**, **x.read-token-if** -> see [[port|port]]
+**x.read**, **x.read-rune**, **x.peek-rune**, **x.assert-rune**, **x.read-line**, **x.ready?**, **x.skip**, **x.skip-while**, **x.skip-until**, **x.read-token**, **x.read-token-while**, **x.read-token-until**, **x.read-token-if** -> see [[stream|stream]]
 
 **x.type** -> 'socket
 
