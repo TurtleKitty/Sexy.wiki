@@ -1,7 +1,7 @@
 ## let
 
 This opens a new scope with new variables.  
-(let (arg1 val1 ...) <body> ...) is syntactic sugar for ((λ (arg1 arg2 ...) <body> ...) val1 val2 ...).
+(let (arg1 val1 ...) body ...) is syntactic sugar for ((λ (arg1 arg2 ...) body ...) val1 val2 ...).
 
 ```scheme
 (let (x 1 y 2)
