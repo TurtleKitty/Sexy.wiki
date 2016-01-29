@@ -1,21 +1,21 @@
-# fn
+# proc
 
-Functions are used to calculate.
-New functions are created by the operator **fn**.
+Procedures are used to calculate.
+New procedures are created by the operator **proc**.
 
 ```scheme
-(def square (fn (x) (* x x)))
+(def square (proc (x) (* x x)))
 (square 3) -> 9
 ```
 
-The **fun** operator is syntactic sugar for (def name (fn (args) ...)
+The **proc** operator can take a name before its formals.  This is syntactic sugar for (def name (proc (args) ...).
 
 ```scheme
-(fun square (x) (* x x)) 
+(proc square (x) (* x x)) 
 (square 5) -> 25
 ```
 
-The **_** operator can be used as a short way of generating one-argument functions.
+The **_** operator can be used as a short way of generating one-argument procedures.
 
 ```scheme
 (def nums (list 1 2 3)) 
@@ -23,20 +23,20 @@ The **_** operator can be used as a short way of generating one-argument functio
 (nums.map (_ _.to-text) -> ("1" "2" "3")
 ```
 
-Functions close over their current lexical environment.
+Procedures close over their current lexical environment.
 
-Functions have an implied (seq ...) for multiple bodies.
+Procedures have an implied (seq ...) for multiple bodies.
 
 ```scheme
-(fun foo (x) 
+(proc foo (x) 
     (sys.print x)
     (+ x 23))
 ```
 
-All functions are variadic ([[rest|rest]]) and can accept optional keyword parameters ([[opt|opt]]).
+All procedures are variadic ([[rest|rest]]) and can accept optional keyword parameters ([[opt|opt]]).
 
 ```scheme
-(fun snazzer (x y)
+(proc snazzer (x y)
     (if opt.snazz
         (list x y opt.snazz opt.snarf rest)
         (list x y rest)))
@@ -53,8 +53,8 @@ All functions are variadic ([[rest|rest]]) and can accept optional keyword param
 Sexy has tail call optimization; tail-recursive functions can recurse forever without blowing the stack.
 
 ```scheme
-(fun factorial (n)
-    (fun fact (n acc)
+(proc factorial (n)
+    (proc fact (n acc)
         (if (= n 1)
             acc
             (fact (- n 1) (* n acc))))
@@ -64,10 +64,10 @@ Sexy has tail call optimization; tail-recursive functions can recurse forever wi
     -> 18192063202303451348276417568664587660... (77300 more digits)
 ```
 
-A function can abort its computation early with the [[return|return]] keyword.
+A procedure can abort its computation early with the [[return|return]] keyword.
 
 ```scheme
-(fun foo (x)
+(proc foo (x)
     (when (< x 10)
         return 'no-worries)
     ... some long and painful computation ...)
@@ -75,16 +75,16 @@ A function can abort its computation early with the [[return|return]] keyword.
 
 ## predicate
 
-**(fn? x)**
+**(proc? x)**
 
 ```scheme
-(fn? +) -> true
-(fn? 1) -> false
+(proc? +) -> true
+(proc? 1) -> false
 ```
 
 ## messages
 
-**x.type** ->  fn
+**x.type** ->  proc
 
 **x.to-bool** -> true
 
@@ -96,3 +96,10 @@ A function can abort its computation early with the [[return|return]] keyword.
 
 **x.env** -> the closure's lexical environment
 
+## λ
+
+There is also a limited version of procedures identified by **λ**.  These allow only one body expression (use a seq if you need more), and the dynamic variables **opt**, **rest**, and **return** are not bound for lambdas as they are for procedures.  This makes them useful in creating new control structures to be used within procedures (see [[while|while]] and [[for|for]]).
+
+```scheme
+((λ (x) (* x x)) 7) -> 49
+```
