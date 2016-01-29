@@ -11,7 +11,7 @@ A matrix is a vector composed of vectors.
     -> (vector: (vector: 1 2) (vector: 3 4))
 ```
 
-The vector constructor function can take a size: option.
+The vector constructor procedure can take a size: option.
 
     (vector 1 2 3 size: 10)
         -> (vector: 1 2 3 null null null null null null null)
@@ -59,13 +59,13 @@ v.2 -> 3
 my-runes.to-text => "hello"
 ```
 
-**(x.fold init fn)** -> apply the function fn to successive items of the vector, returning a single value
+**(x.fold init proc)** -> apply the procedure proc to successive items of the vector, returning a single value
 
-**(x.reduce init fn)** -> like fold, but breadth-first
+**(x.reduce init proc)** -> like fold, but breadth-first
 
-**(x.map fn)** -> execute fn for each item of the vector and return a vector of results
+**(x.map proc)** -> execute proc for each item of the vector and return a vector of results
 
-**(x.each fn)** -> execute fn for each item of the vector, and return nothing.  Used for side effects.
+**(x.each proc)** -> execute proc for each item of the vector, and return nothing.  Used for side effects.
 
 **(x.filter predicate)** -> return a vector of items for whom the predicate returned true
 
@@ -75,11 +75,11 @@ my-runes.to-text => "hello"
 (def nums (vector 8 6 7 5 3 0 9))
 (nums.fold 0 +) -> 38
 (nums.reduce 0 +) -> 38
-(nums.map (fn (x) (* 10 x))) -> (vector: 80 60 70 50 30 0 90)
-(nums.filter (fn (x) (> x 5))) -> (vector: 8 6 7 9)
+(nums.map (proc (x) (* 10 x))) -> (vector: 80 60 70 50 30 0 90)
+(nums.filter (proc (x) (> x 5))) -> (vector: 8 6 7 9)
 (nums.sort <) -> (vector: 0 3 5 6 7 8 9)
 (nums.sort >) -> (vector: 9 8 7 6 5 3 0)
-(nums.each (fn (x) (sys.say x)))
+(nums.each (proc (x) (sys.say x)))
 8
 6
 7

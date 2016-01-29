@@ -2,7 +2,7 @@
 
 A **record** is an unordered set of key-value pairs.
 Record keys can be integers, runes, symbols, or texts.
-The constructor function requires keys to be quoted.
+The constructor procedure requires keys to be quoted.
 The **:** macro quotes keys automatically, but evaluates values.
 The (record: ...) literal auto-quotes everything.
 
@@ -73,9 +73,9 @@ rec.to-plist -> (foo: 2 bar: 3)
 (x.merge y) -> (record: bar 3 foo 1 baz 4)
 ```
 
-**(x.fold init fn)** -> apply the function fn to successive pairs of the record, returning a single value
+**(x.fold init proc)** -> apply the procedure proc to successive pairs of the record, returning a single value
 
-**(x.map fn)** -> execute fn for each pair of the record and return a new record with the returned pairs
+**(x.map proc)** -> execute proc for each pair of the record and return a new record with the returned pairs
 
 **(x.filter predicate)** -> return a record of pairs for whom the predicate returned true
 
@@ -84,20 +84,20 @@ rec.to-plist -> (foo: 2 bar: 3)
 
 (yor.fold
     0
-    (fn (total kv)
+    (proc (total kv)
         (+ total kv.val))) -> 15
 
 (yor.reduce
      (% total 1)
-     (fn (total kv)
+     (proc (total kv)
         (pair 'total (* total.val kv.val)))) -> (pair: total 120)
 
-(fun square-pair (p)
+(proc square-pair (p)
     (pair p.key (* p.val p.val)))
 
 (yor.map square-pair) -> (record: a 1 b 4 c 9 d 16 e 25)
 
 (yor.filter
-    (fn (p)
+    (proc (p)
         (!= p.val 4))) -> (record: a 1 b 2 c 3 e 5)
 ```

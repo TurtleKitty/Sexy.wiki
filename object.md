@@ -2,7 +2,7 @@
 
 Everything is an object in Sexy.
 
-A programmer can go far with just the core data types, but some may wish to create their own.  For that, there is the **object** function.
+A programmer can go far with just the core data types, but some may wish to create their own.  For that, there is the **object** procedure.
 
 Simple objects are similar to records, but throw an error if a message is sent and not understood.
 
@@ -13,23 +13,23 @@ obj.y -> 2
 obj.z -> ERROR
 ```
 
-Objects can contain functions.
+Objects can contain procedures.
 
 ```scheme
-(fun foo (x) (+ x x)) 
-(fun bar (x y) (* x y)) 
+(proc foo (x) (+ x x)) 
+(proc bar (x y) (* x y)) 
 (def obj (object 'x 1 'y 2 'foo-thing foo 'barista bar))
 obj.x -> 1
 (obj.foo-thing 4) -> 8
 (obj.barista 2 3) -> 6
 ```
 
-Thunks (functions of one argument) can be designated as auto-executing with the **auto:** keyword. This is useful for informational properties and side effects.
+Thunks (procedures of one argument) can be designated as auto-executing with the **auto:** keyword. This is useful for informational properties and side effects.
 
 ```scheme
 (def val 5)
-(fun foo () (+ 10 val))
-(fun bar () (set! val val.inc))
+(proc foo () (+ 10 val))
+(proc bar () (set! val val.inc))
 (def obj (object 'f foo 'b bar auto: '(f b)))
 obj.f -> 15
 obj.b -> 6
@@ -48,7 +48,7 @@ Objects can be commanded to delegate certain messages to other objects with the 
         resend: `((,ghost haunt wail) (,robot compute fire-laser terrify))))
 ```
 
-An object can be given a default function to execute when it receives a message it doesn't understand by using the **default:** keyword.  This can imitate classical single inheritance or prototype object systems.
+An object can be given a default procedure to execute when it receives a message it doesn't understand by using the **default:** keyword.  This can imitate classical single inheritance or prototype object systems.
 
 ```scheme
 (def monster
@@ -61,13 +61,13 @@ An object can be given a default function to execute when it receives a message 
     (object
         'name 'Goblin
         'hp 5
-        default: (fn (msg) (send monster msg))))
+        default: (proc (msg) (send monster msg))))
 
 (def brat
     (object
         'name 'Princess
         'hp 7
-        default: (fn (msg) "No!!!")))
+        default: (proc (msg) "No!!!")))
 ```
 
 Objects have a number of default messages, if not overridden.
@@ -93,7 +93,7 @@ Objects that respond to the **apply** message can be used as the head of a code 
         'x 1
         'y 2
         'apply
-            (fn (msg)
+            (proc (msg)
                 (send yes-way msg))))
 
 (yes-way 'x) -> 1

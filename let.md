@@ -1,12 +1,13 @@
 ## let
 
-This opens a new scope with new variables.  It is syntactic sugar for (fn ...).
+This opens a new scope with new variables.  
+(let (arg1 val1 ...) <body> ...) is syntactic sugar for ((λ (arg1 arg2 ...) <body> ...) val1 val2 ...).
 
 ```scheme
 (let (x 1 y 2)
     ...)
 
--> ((fn (x y) ...) 1 2)
+-> ((λ (x y) ...) 1 2)
 ```
 
 A **let** operator can have a label, allowing for recursion without adding a name to the enclosing environment.

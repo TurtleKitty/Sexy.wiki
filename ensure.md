@@ -8,7 +8,7 @@ No continuation can be captured across an ensure.  It behaves like [[gate|gate]]
 (def x 1)
     
 (ensure
-    (fn () (set! x 3)) 
+    (proc () (set! x 3)) 
     (seq
         (set! x 5)
         (+ 2 x))) -> 7

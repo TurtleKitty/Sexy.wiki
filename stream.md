@@ -138,7 +138,7 @@ sexprs.to-stream.to-sexy
     (p.read-token-until "!")) -> "foonballardy"
 ```
 
-**(x.read-token-if fn)** -> accepts a function of one parameter.  Reads runes as long as the predicate returns true for the rune.  Returns a text.
+**(x.read-token-if proc)** -> accepts a procedure of one parameter.  Reads runes as long as the predicate returns true for the rune.  Returns a text.
 
 ```scheme
 (def fb "foonballardy!!!")

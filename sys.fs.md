@@ -3,7 +3,7 @@
 This object exists to interact with the local file system.
 
 **read** and **write** open the given pathname as a port.  
-**from** and **to** each accept a path and a function of one variable that will be passed the opened port.  
+**from** and **to** each accept a path and a procedure of one variable that will be passed the opened port.  
 **mv**, **cp**, **ln**, **rm**, **stat**, **pwd**, **cd**, **chroot**, **ls**, **mkdir**, **rmdir**, are gateways to their Linux equivalents.  
 **tmp-dir** behaves like mktmp -d.  
 **listen** creates a unix socket listener.  **connect** connects to a unix socket.  **socket-pair** returns a pair of connected sockets.  
@@ -26,7 +26,7 @@ This object exists to interact with the local file system.
 
 (sys.fs.to
     tmp
-    (fn (p)
+    (proc (p)
         (p.write '(foo bar baz))
         p.flush))
 
@@ -34,7 +34,7 @@ This object exists to interact with the local file system.
 
 (sys.fs.from
     tmp
-    (fn (p)
+    (proc (p)
         p.to-text))
 
     -> "(foo bar baz)"
