@@ -63,9 +63,9 @@ A [[vector|vector]] is like a heterogeneous array.
 
 A [[record|record]] is an unordered set of pairs (hashtables, under the hood).
 
-Every Sexy [[function|function]] is first class, is variadic, and can accept arbitrary optional arguments. 
+Every Sexy [[procedure|procedure]] is first class, is variadic, and can accept arbitrary optional arguments. 
 
-Sexy [[operators|operator]] are functions that run at compile time.  They alter source code to create new syntax.
+Sexy [[operators|operator]] are procedures that run at compile time.  They alter source code to create new syntax.
 
 Sexy [[environments|environment]] are first-class as well.  They can be accessed with the **env** operator.
 
@@ -73,7 +73,7 @@ A [[stream|stream]] is a sequence of runes, possibly from outside the program.  
 
 Sexy supports both [[tcp|tcp-socket]] and [[unix|fs-socket]] sockets.
 
-Programmers can create their own data types with the [[object|object]] function.  The **auto:** option allows the creation of thunks that auto-execute on message reception.  The **resend:** keyword allows an object to easily delegate messages to another object.  The **default:** keyword allows an object to answer arbitrary messages it doesNotUnderstand.
+Programmers can create their own data types with the [[object|object]] procedure.  The **auto:** option allows the creation of thunks that auto-execute on message reception.  The **resend:** keyword allows an object to easily delegate messages to another object.  The **default:** keyword allows an object to answer arbitrary messages it doesNotUnderstand.
 
 ## Binding and assignment
 
@@ -86,7 +86,7 @@ Programmers can create their own data types with the [[object|object]] function.
 
 ## Sequencing
 
-Execute the given expressions in sequence, returning the value of the last one.  Functions and **let**s have an implied seq, so this form is mostly useful in conditionals.
+Execute the given expressions in sequence, returning the value of the last one.  Procs and **let**s have an implied seq, so this form is mostly useful in conditionals.
 
 ```scheme
 (seq
@@ -121,14 +121,14 @@ Execute the given expressions in sequence, returning the value of the last one. 
 
 ```
 
-## Functions
+## Procedures
 
 ```scheme
 (def square
-    (fn (x)
+    (proc (x)
         (* x x)))
 
-(fun square-2 (x)
+(proc square-2 (x)
     (* x x))
 
 (def square-3
@@ -199,7 +199,7 @@ Sexy code is composed of [S-expressions](https://en.wikipedia.org/wiki/S-express
 
 There is a single namespace for data and procedures, as in Scheme.
 
-Lists that begin with something other than a keyword are interpreted as code.  The head of the list (the first item) should be either an operator, a function, or another object that responds to the **apply** message.
+Lists that begin with something other than a keyword are interpreted as code.  The head of the list (the first item) should be either an operator, a procedure, or another object that responds to the **apply** message.
 
 ### Tail-call optimization
 
@@ -207,11 +207,11 @@ As mentioned, a tail-recursive Sexy program can loop forever without devouring a
 
 ### Immutable global environment
 
-The Sexy global environment is sacred.  Its names cannot be reassigned or shadowed.  This helps eliminate a certain class of symbol capture problems with macros.  So long as your operators are pure - that is, relying only on global operators and functions or other pure operators - you should have little to fear.  **fn** will always mean **fn**.
+The Sexy global environment is sacred.  Its names cannot be reassigned or shadowed.  This helps eliminate a certain class of symbol capture problems with macros.  So long as your operators are pure - that is, relying only on global operators and procedures or other pure operators - you should have little to fear.  **proc** will always mean **proc**.
 
 ### Classless object machinery for easy composition and delegation
 
-[[The Sexy object system|object]] resembles Self more than Smalltalk or Java.  There are no built-in classes or prototypes, per se.  An object is a single entity, created to respond to certain messages; a "class" is nothing more than a factory function that takes some arguments and returns a particular kind of object.  The **auto:** keyword tells an object to execute the thunk named as an auto, rather than returning it.  The **resend:** keyword allows for an object to delegate messages to as many other objects as it likes.  **default:** allows objects to answer any arbitrary message.
+[[The Sexy object system|object]] resembles Self more than Smalltalk or Java.  There are no built-in classes or prototypes, per se.  An object is a single entity, created to respond to certain messages; a "class" is nothing more than a factory procedure that takes some arguments and returns a particular kind of object.  The **auto:** keyword tells an object to execute the thunk named as an auto, rather than returning it.  The **resend:** keyword allows for an object to delegate messages to as many other objects as it likes.  **default:** allows objects to answer any arbitrary message.
 
 ### Delimited lexical scope
 
@@ -233,7 +233,7 @@ The [[guard|guard]] operator adds a handler to the error continuation, which is 
 
 ### Lexically scoped module import via HTTP
 
-Modules are imported via [[load|load]] or [[use|use]].  The pathname given can be a local filesystem path, an HTTP or HTTPS uri, or a symbol with a corresponding function in ~/.sexy/symbols.sxy.
+Modules are imported via [[load|load]] or [[use|use]].  The pathname given can be a local filesystem path, an HTTP or HTTPS uri, or a symbol with a corresponding procedure in ~/.sexy/symbols.sxy.
 
 Modules [[accept arguments and return a value|lib]].  This value must normally be assigned to a name in the local environment.  Modules do not affect the importing environment or continuations at run time; the [[syntax|syntax]] operator, if present, will affect the importing environment at compile time.
 
@@ -241,19 +241,19 @@ The same module may be imported at different points in the same program, with di
 
 ### Parameterized, recursive modules
 
-Because modules accept arguments and return a value, they can be recursive.  A module with a termination clause in its [[lib|lib]] function can import itself, and separate modules can be mutually recursive.  The dependencies don't have to form a DAG.
+Because modules accept arguments and return a value, they can be recursive.  A module with a termination clause in its [[lib|lib]] procedure can import itself, and separate modules can be mutually recursive.  The dependencies don't have to form a DAG.
 
 ### Object capability security on operating system interfaces
 
 All operating system services are contained in the [[sys|sys]] object, which is available only to the top level program.  Libraries that wish to print, fork processes, or open files must be passed this capability from the top level.  Requesting certain items from **sys** should be part of the module's [[lib|lib]] signature, if necessary.
 
-### Generic functions with predicate dispatch
+### Generic procedures with predicate dispatch
 
-[[gen|generic]] and [[spec|generic]] allow the programmer to create generic functions that dispatch based on arbitrary predicate expressions.  It's one crazy answer to the [expression problem](https://en.wikipedia.org/wiki/Expression_problem).
+[[gen|generic]] and [[spec|generic]] allow the programmer to create generic procedures that dispatch based on arbitrary predicate expressions.  It's one crazy answer to the [expression problem](https://en.wikipedia.org/wiki/Expression_problem).
 
 ### Old dirty macros
 
-[[Macros|macro]] are one area in which Sexy takes after Common Lisp more than Scheme.  Sexy [[operators|operator]] use ordinary Sexy code to transform source code at compile time.  This allows user-level creation of custom syntax.
+[[Macros|operator]] are one area in which Sexy takes after Common Lisp more than Scheme.  Sexy [[operators|operator]] use ordinary Sexy code to transform source code at compile time.  This allows user-level creation of custom syntax.
 
 ### Reader literals for text construction and variable interpolation
 
