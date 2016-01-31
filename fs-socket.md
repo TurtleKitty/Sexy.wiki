@@ -7,7 +7,7 @@ Sockets come from three places: sys.fs.connect, the accept method of an fs-liste
 
 ## listener messages
 
-**x.type** -> 'tcp-listener
+**x.type** -> 'fs-listener
 
 **x.to-bool** -> true
 
@@ -17,7 +17,7 @@ Sockets come from three places: sys.fs.connect, the accept method of an fs-liste
 
 **x.accept** -> accepts a connection and returns a socket
 
-**x.close** -> shut down the TCP listener
+**x.close** -> shut down the listener
 
 
 ## socket messages
