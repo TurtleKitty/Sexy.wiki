@@ -88,10 +88,13 @@ s.to-list -> ($s $e $x $y $lf)
 
 **x.to-stream** -> transforms the text to a stream and returns it.  Useful for parsing.
 
-**x.split** -> returns a list of texts split on the given text
+**(x.split "regex")** -> returns a list of texts split on the given text
 
 ```scheme
-(send "foo.bar.baz" 'split) -> ("foo" "bar" "baz")
+(def fbb "foo.bar.baz")
+"foo.bar.baz"
+(fbb.split "\\.")
+   -> ("foo" "bar" "baz")
 ```
 
 **(x.set! index value)** -> mutates the text, sets index <index> to the new value.
