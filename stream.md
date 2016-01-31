@@ -1,9 +1,8 @@
 # stream
 
-A **stream** is a window to the world outside of Sexy.
+A **stream** is a window to the world outside of Sexy; a source of data, or a sink.
 It can be a connection to a file, a pipe, a socket, or even a text.
-Ports can be for input or output.
-Some methods work on both port types; others make sense only for one or the other.
+Some methods work on both stream types; others make sense only for one or the other.
 
 ## predicate
 
