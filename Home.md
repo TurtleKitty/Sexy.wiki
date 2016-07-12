@@ -13,7 +13,7 @@ Below is a detailed manual on the core data types, operators, objects, and proce
 
 ## Global Operators
 
-[[def|def]] [[quote|quote]] [[if|if]] [[seq|seq]] [[set!|set!]] [[del!|del!]] [[proc|procedure]] [[wall|wall]] [[gate|gate]] [[capture|capture]] [[guard|guard]] [[error|error]] [[ensure|ensure]] [[load|load]] [[macro|operator]] [[use|use]] [[syntax|syntax]] [[lib|lib]] [[thunk|thunk]] [[and|and]] [[or|or]] [[let|let]] [[cond|cond]] [[qq|qq]] [[qw|qw]] [[with-gensyms|with-gensyms]] [[macro-eval|macro-eval]] [[everywhere|everywhere]] [[when|when]] [[case|case]] [[while|while]] [[for|for]] [[each|each]] [[promise|promise]] [[assert|assert]] [[gen|generic]] [[spec|generic]] [[env|env]] [[opt|opt]] [[rest|rest]] [[return|return]] [[matrix|matrix]] [[#|matrix]] [[_|_]] [[:|:]] [[reader literals|reader]] 
+[[def|def]] [[quote|quote]] [[if|if]] [[seq|seq]] [[set!|set!]] [[del!|del!]] [[proc|procedure]] [[wall|wall]] [[gate|gate]] [[capture|capture]] [[guard|guard]] [[fail|fail]] [[error|error]] [[ensure|ensure]] [[load|load]] [[macro|operator]] [[use|use]] [[syntax|syntax]] [[lib|lib]] [[thunk|thunk]] [[and|and]] [[or|or]] [[let|let]] [[cond|cond]] [[qq|qq]] [[qw|qw]] [[with-gensyms|with-gensyms]] [[macro-eval|macro-eval]] [[everywhere|everywhere]] [[when|when]] [[case|case]] [[while|while]] [[for|for]] [[each|each]] [[promise|promise]] [[assert|assert]] [[gen|generic]] [[spec|generic]] [[env|env]] [[opt|opt]] [[rest|rest]] [[return|return]] [[matrix|matrix]] [[#|matrix]] [[_|_]] [[:|:]] [[reader literals|reader]] 
 
 ## Global Objects and Procedures
 
