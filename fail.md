@@ -7,3 +7,5 @@ This operator calls the current error continuation with a single value.  It can 
 (fail '(dammit this that the-other-thing))
 (fail (: code 42 message "Bad Link!" ))
 ```
+
+See [[error|error]].
