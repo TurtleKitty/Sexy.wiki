@@ -22,6 +22,6 @@ client.read-line
     -> "Sup?"
 
 (sys.net.http.get "http://jsonip.com/")
-    -> "{\"ip\":\"70.114.225.120\",\"about\":\"/about\",\"Pro!\":\"http://getjsonip.com\"}"
+    -> "{\"ip\":\"127.0.0.1\",\"about\":\"/about\",\"Pro!\":\"http://getjsonip.com\"}"
 
 ```
